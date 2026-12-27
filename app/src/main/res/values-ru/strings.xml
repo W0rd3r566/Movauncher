@@ -3,5 +3,5 @@
     <string name="app_name">Movauncher</string>
     <string name="set_default_launcher">Сделать лаунчером по умолчанию</string>
     <string name="default_launcher_active">Установлен как лаунчер по умолчанию</string>
-    <string name="settings_label">Настройки ARK-Launcher</string>
+    <string name="settings_label">Настройки Movauncher</string>
 </resources>

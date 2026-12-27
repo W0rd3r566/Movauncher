@@ -4,7 +4,7 @@
     <string name="backup_file_section">Archìviu</string>
     <string name="backup_export">Esporta in un\'archìviu</string>
     <string name="backup_import">Importa dae un\'archìviu</string>
-    <string name="backup_default_name">ARK-Launcher-copia-de-seguresa</string>
+    <string name="backup_default_name">Movauncher-copia-de-seguresa</string>
     <string name="backup_exported">Còpia de seguresa sarvada</string>
     <string name="backup_restored">Còpia de seguresa ripristinada</string>
     <plurals name="backup_restored_skipped">
@@ -14,9 +14,9 @@
     <string name="backup_import_invalid">Archìviu de còpia de seguresa non vàlidu o non cumpatìbile</string>
     <string name="backup_error_too_large">S\'archìviu de sa còpia de seguresa est tropu mannu</string>
     <string name="backup_failed">S\'operatzione no est resèssida</string>
-    <string name="backup_import_read_blocked">Su servìtziu de memòria de Android at blocadu sa letura de custu archìviu. Issèbera·lu dae Iscarrigamentos e non dae sas cartellas de sa memòria de su telèfonu, o aberi·lu cun ARK-Launcher dae un\'àteru gestore de archìvios.</string>
+    <string name="backup_import_read_blocked">Su servìtziu de memòria de Android at blocadu sa letura de custu archìviu. Issèbera·lu dae Iscarrigamentos e non dae sas cartellas de sa memòria de su telèfonu, o aberi·lu cun Movauncher dae un\'àteru gestore de archìvios.</string>
     <string name="backup_import_timeout">S\'archìviu non s\'est abertu in tempus. Torra a proare, o issèbera·lu dae Iscarrigamentos o dae un\'àteru gestore de archìvios.</string>
-    <string name="backup_open_with_label">Riprìstina in ARK-Launcher</string>
+    <string name="backup_open_with_label">Riprìstina in Movauncher</string>
     <string name="backup_restoring">Ripristinende…</string>
     <string name="backup_restore_confirm_title">Cheres ripristinare sa còpia de seguresa?</string>
     <string name="backup_restore_confirm_msg">S\'ischermu printzipale e sas impostatziones de como ant a èssere sostituidos. Sos trastos torrant comente ispàtzios provisòrios: toca·los pro los cunfigurare.</string>

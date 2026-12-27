@@ -2,8 +2,8 @@
 <resources>
     <string name="settings_title">Asetukset</string>
     <string name="settings_set_default">Aseta oletuslauncheriksi</string>
-    <string name="settings_default_current">ARK-Launcher on oletuslauncherisi. Vaihda napauttamalla.</string>
-    <string name="settings_default_tap">Napauta asettaaksesi ARK-Launcherin oletukseksi</string>
+    <string name="settings_default_current">Movauncher on oletuslauncherisi. Vaihda napauttamalla.</string>
+    <string name="settings_default_tap">Napauta asettaaksesi Movauncherin oletukseksi</string>
     <string name="settings_gestures">Eleet</string>
     <string name="settings_show_weather">Sää widgetissä</string>
     <string name="settings_weather_app">Sään napautus avaa</string>
@@ -218,7 +218,7 @@
     <string name="settings_open_link_failed">Selainta ei löytynyt. Osoite: %1$s</string>
     <string name="settings_feedback">Palaute</string>
     <string name="settings_feedback_discussions">Palaute ja keskustelu</string>
-    <string name="settings_feedback_discussions_desc">Kysymykset ja ideat — GitHub Discussions</string>
+    <string name="settings_feedback_discussions_desc">Kysymykset ja ideat — GitHub Issues</string>
     <string name="settings_feedback_telegram">Telegram-kanava</string>
     <string name="settings_feedback_telegram_desc">Julkaisu-uutiset — t.me/ARKLauncherUpdates</string>
     <string name="settings_feedback_reddit">Reddit-yhteisö</string>
@@ -258,7 +258,7 @@
     <string name="settings_cat_gestures_summary">Pyyhkäisyt, tuplanapautus, pitkä painallus</string>
     <string name="settings_cat_bars_summary">Järjestelmän palkkien piilotus, oma tilapalkki</string>
     <string name="settings_cat_notifications_summary">Ilmoituspisteet kuvakkeissa</string>
-    <string name="settings_cat_permissions_summary">Mitä ARK-Launcher saa käyttää</string>
+    <string name="settings_cat_permissions_summary">Mitä Movauncher saa käyttää</string>
     <string name="settings_cat_backup_summary">Tallenna ja palauta asettelu ja asetukset</string>
     <string name="settings_cat_about_summary">Päivitykset, palautekanavat, versio</string>
     <string name="settings_back">Takaisin</string>
@@ -306,7 +306,7 @@
     <string name="settings_screensaver_keywords">näytönsäästäjä kello lataus telakka yöpöytä kiinnipalaminen</string>
     <string name="settings_screensaver_battery_full">Akku täynnä -ilmoitus</string>
     <string name="settings_screensaver_battery_full_desc">Ilmoitus, kun akku tulee täyteen näytönsäästäjän ollessa näkyvissä. Päälle kääntäminen kysyy luvan lähettää ilmoituksia.</string>
-    <string name="settings_screensaver_battery_full_denied">ARK-Launcherin ilmoituksia ei ole sallittu, joten niitä ei voi lähettää. Salli ne sovelluksen ilmoitusasetuksista.</string>
+    <string name="settings_screensaver_battery_full_denied">Movauncherin ilmoituksia ei ole sallittu, joten niitä ei voi lähettää. Salli ne sovelluksen ilmoitusasetuksista.</string>
     <string name="settings_permission_notifications">Ilmoitusten lähettäminen</string>
     <string name="settings_cat_profiles">Profiilit</string>
     <string name="settings_cat_profiles_summary">Omat etusivut, joilla on omat sovellukset ja ulkoasu</string>

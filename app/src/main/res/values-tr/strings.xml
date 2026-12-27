@@ -3,5 +3,5 @@
     <string name="app_name">Movauncher</string>
     <string name="set_default_launcher">Varsayılan başlatıcı yap</string>
     <string name="default_launcher_active">Varsayılan başlatıcı etkin</string>
-    <string name="settings_label">ARK-Launcher ayarları</string>
+    <string name="settings_label">Movauncher ayarları</string>
 </resources>

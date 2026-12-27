@@ -2,8 +2,8 @@
 <resources>
     <string name="settings_title">Impostatziones</string>
     <string name="settings_set_default">Imposta comente aviadore de aplicatziones predefinidu</string>
-    <string name="settings_default_current">ARK-Launcher est s\'aviadore de aplicatziones predefinidu tuo. Toca pro lu cambiare.</string>
-    <string name="settings_default_tap">Toca pro impostare ARK-Launcher comente aplicatzione de s\'ischermu printzipale</string>
+    <string name="settings_default_current">Movauncher est s\'aviadore de aplicatziones predefinidu tuo. Toca pro lu cambiare.</string>
+    <string name="settings_default_tap">Toca pro impostare Movauncher comente aplicatzione de s\'ischermu printzipale</string>
     <string name="settings_gestures">Gestos</string>
     <string name="settings_show_weather">Mèteu in su trastu</string>
     <string name="settings_weather_app">Unu tocu in su mèteu aberit</string>
@@ -218,7 +218,7 @@
     <string name="settings_open_link_failed">Perunu navigadore agatadu. Indiritzu: %1$s</string>
     <string name="settings_feedback">Cummentos</string>
     <string name="settings_feedback_discussions">Cummentos e discussione</string>
-    <string name="settings_feedback_discussions_desc">Preguntas e ideas — GitHub Discussions</string>
+    <string name="settings_feedback_discussions_desc">Preguntas e ideas — GitHub Issues</string>
     <string name="settings_feedback_telegram">Canale de Telegram</string>
     <string name="settings_feedback_telegram_desc">Novas de sas versiones — t.me/ARKLauncherUpdates</string>
     <string name="settings_feedback_reddit">Comunidade de Reddit</string>
@@ -258,7 +258,7 @@
     <string name="settings_cat_gestures_summary">Trisinaduras, tocu dòpiu, incarcada longa</string>
     <string name="settings_cat_bars_summary">Cua sas istangas de sistema, istanga de istadu pròpia</string>
     <string name="settings_cat_notifications_summary">Puntos de notìfica in sas iconas</string>
-    <string name="settings_cat_permissions_summary">Su chi ARK-Launcher podet impreare</string>
+    <string name="settings_cat_permissions_summary">Su chi Movauncher podet impreare</string>
     <string name="settings_cat_backup_summary">Sarva e riprìstina sa dispositzione e sas impostatziones</string>
     <string name="settings_cat_about_summary">Atualizatziones, canales pro sos cummentos, versione</string>
     <string name="settings_back">In segus</string>
@@ -306,7 +306,7 @@
     <string name="settings_screensaver_keywords">sarvaischermu rellògiu càrriga carriga base comodinu imprenta burn-in screensaver</string>
     <string name="settings_screensaver_battery_full">Notìfica de bateria prena</string>
     <string name="settings_screensaver_battery_full_desc">Una notìfica cando sa bateria si prenat in s\'ìnteri chi su sarvaischermu est ammustradu. Si ativas custa optzione, est pedidu su permissu de imbiare notìficas.</string>
-    <string name="settings_screensaver_battery_full_denied">Sas notìficas non sunt permìtidas pro ARK-Launcher, e duncas non si nde podet imbiare peruna. Permite·las in sas impostatziones de sas notìficas de s\'aplicatzione.</string>
+    <string name="settings_screensaver_battery_full_denied">Sas notìficas non sunt permìtidas pro Movauncher, e duncas non si nde podet imbiare peruna. Permite·las in sas impostatziones de sas notìficas de s\'aplicatzione.</string>
     <string name="settings_permission_notifications">Imbiu de notìficas</string>
     <string name="settings_cat_profiles">Profilos</string>
     <string name="settings_cat_profiles_summary">Ischermos printzipales pròpios, cun sas aplicatziones e s\'aspetu issoro</string>

@@ -79,7 +79,7 @@ class ExportButtonTest {
         compose.onNodeWithTag(EXPORT_BUTTON_TAG).performClick()
         compose.waitForIdle()
         assertThat(launched).hasSize(1)
-        assertThat(suggestedNames.single()).startsWith("ARK-Launcher-backup-Work-")
+        assertThat(suggestedNames.single()).startsWith("Movauncher-backup-Work-")
 
         // The profile is switched while the picker is open: the button now names the first profile.
         profiles = LastBackup(1, 0, "")
@@ -95,12 +95,12 @@ class ExportButtonTest {
         profiles = LastBackup(1, 0, "")
         show()
         compose.onNodeWithTag(EXPORT_BUTTON_TAG).performClick()
-        assertThat(suggestedNames.single()).startsWith("ARK-Launcher-backup-$defaultProfile-")
+        assertThat(suggestedNames.single()).startsWith("Movauncher-backup-$defaultProfile-")
         thePickerAnswers()
         profiles = LastBackup(1, 0, null)
         compose.waitForIdle()
         compose.onNodeWithTag(EXPORT_BUTTON_TAG).performClick()
-        assertThat(suggestedNames.last()).matches("""ARK-Launcher-backup-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.json""")
+        assertThat(suggestedNames.last()).matches("""Movauncher-backup-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.json""")
     }
 
     @Test fun theProfileOfTheTapSurvivesARecreationUnderThePicker() {

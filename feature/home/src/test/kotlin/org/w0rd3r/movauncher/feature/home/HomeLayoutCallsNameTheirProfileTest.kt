@@ -239,7 +239,7 @@ class HomeLayoutCallsNameTheirProfileTest {
      * the screen never reads a profile from the view model's state to hand it back.
      */
     @Test fun theScreenHandsItsOwnProfileToEveryChangeItAsksFor() {
-        val sources = File("src/main/kotlin/org/movauncher/launcher/feature/home")
+        val sources = File("src/main/kotlin/org/w0rd3r/movauncher/feature/home")
         val viewModel = File(sources, "HomeViewModel.kt").readText()
         val screen = File(sources, "HomeScreen.kt").readText()
         // The view model's functions that are asked for a profile: `profile: Long` among their parameters.

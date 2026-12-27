@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_open_drawer_hint">Trìsina in susu pro abèrrere sas aplicatziones</string>
-    <string name="onboarding_title">Ti damus su benebènnidu a ARK-Launcher</string>
-    <string name="onboarding_text">Imposta ARK-Launcher comente aviadore de aplicatziones predefinidu pro cumintzare. A pustis trìsina in susu pro abèrrere sas aplicatziones tuas, e mantene incarcadu unu logu bòidu pro lòmpere a sas impostatziones.</string>
+    <string name="onboarding_title">Ti damus su benebènnidu a Movauncher</string>
+    <string name="onboarding_text">Imposta Movauncher comente aviadore de aplicatziones predefinidu pro cumintzare. A pustis trìsina in susu pro abèrrere sas aplicatziones tuas, e mantene incarcadu unu logu bòidu pro lòmpere a sas impostatziones.</string>
     <string name="onboarding_set_default">Imposta comente aviadore de aplicatziones predefinidu</string>
     <string name="default_reminder_not_now">Como nono</string>
-    <string name="widget_builtin_section">ARK-Launcher</string>
+    <string name="widget_builtin_section">Movauncher</string>
     <string name="smartspace_widget_name">Rellògiu e calendàriu</string>
     <string name="smartspace_allow_calendar">Toca pro permìtere s\'atzessu a su calendàriu</string>
     <string name="smartspace_no_title">(Chene tìtulu)</string>
@@ -63,7 +63,7 @@
     <string name="onboarding_gesture_down">Trìsina in bassu – notìficas</string>
     <string name="onboarding_gesture_hold">Mantene incarcadu unu logu bòidu – impostatziones e trastos</string>
     <string name="onboarding_perms_title">Permissos</string>
-    <string name="onboarding_perms_text">ARK-Launcher funtzionat mègius cun custos permissos. Los podes cambiare cando cheres in sas impostatziones de sistema.</string>
+    <string name="onboarding_perms_text">Movauncher funtzionat mègius cun custos permissos. Los podes cambiare cando cheres in sas impostatziones de sistema.</string>
     <string name="onboarding_perm_notif">Atzessu a sas notìficas</string>
     <string name="onboarding_perm_notif_desc">Puntos de notìfica e iconas in s\'istanga de istadu</string>
     <string name="onboarding_perm_calendar">Calendàriu</string>
@@ -139,7 +139,7 @@
     <string name="status_wifi_band_24">2,4</string>
     <string name="status_wifi_band_5">5</string>
     <string name="status_wifi_band_6">6</string>
-    <string name="lock_service_label">ARK-Launcher: blocu de s\'ischermu</string>
+    <string name="lock_service_label">Movauncher: blocu de s\'ischermu</string>
     <string name="lock_service_description">Si impreat petzi pro blocare s\'ischermu cando tocas duas bortas unu logu bòidu de s\'ischermu printzipale. Su servìtziu non leghet su cuntenutu de s\'ischermu e non retzit eventos de atzessibilidade.</string>
     <string name="double_tap_lock_needs_service">Pro blocare s\'ischermu bisòngiat su permissu de atzessibilidade: cuntzede·lu in Impostatziones ▸ Gestos</string>
     <string name="widget_picker_close">Serra s\'elencu de sos trastos</string>
@@ -158,7 +158,7 @@
     <string name="pin_request_added">%1$s annantu a s\'ischermu printzipale</string>
     <string name="pin_request_failed">No est istadu possìbile annànghere a s\'ischermu printzipale</string>
     <string name="pin_request_locked_title">S\'iscrivania est blocada</string>
-    <string name="pin_request_locked_text">Disativa «Bloca s\'iscrivania» in sas impostatziones de ARK-Launcher pro annànghere elementos.</string>
+    <string name="pin_request_locked_text">Disativa «Bloca s\'iscrivania» in sas impostatziones de Movauncher pro annànghere elementos.</string>
     <string name="pin_request_full_title">S\'ischermu printzipale est prenu</string>
     <string name="pin_request_full_text">Lìbera unu logu in s\'ischermu printzipale pro annànghere elementos noos.</string>
     <string name="pin_request_close">Serra</string>

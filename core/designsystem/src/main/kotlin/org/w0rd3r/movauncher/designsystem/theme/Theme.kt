@@ -1,7 +1,8 @@
 package org.w0rd3r.movauncher.designsystem.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -42,7 +43,8 @@ fun LauncherTheme(
         LocalBasePalette provides palette,
     ) {
         val typography = remember(fontFamily) { LauncherTypography.withFontFamily(fontFamily) }
-        MaterialTheme(
+        MaterialExpressiveTheme(
+            motionScheme = MotionScheme.expressive(),
             colorScheme = colorScheme,
             typography = typography,
             content = content,

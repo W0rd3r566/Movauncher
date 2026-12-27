@@ -15,8 +15,8 @@ class NoFixedColourOnThemedSurfacesTest {
     private val themedSources = listOf(
         "../feature/settings/src/main/kotlin",
         "../feature/appdrawer/src/main/kotlin",
-        "../core/ui/src/main/kotlin/org/movauncher/launcher/ui/expressive",
-        "../core/ui/src/main/kotlin/org/movauncher/launcher/ui/component",
+        "../core/ui/src/main/kotlin/org/w0rd3r/movauncher/ui/expressive",
+        "../core/ui/src/main/kotlin/org/w0rd3r/movauncher/ui/component",
     )
 
     private val allowed = mapOf(

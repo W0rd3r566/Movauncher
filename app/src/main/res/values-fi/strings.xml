@@ -3,5 +3,5 @@
     <string name="app_name">Movauncher</string>
     <string name="set_default_launcher">Aseta oletuskäynnistimeksi</string>
     <string name="default_launcher_active">Oletuskäynnistin käytössä</string>
-    <string name="settings_label">ARK-Launcherin asetukset</string>
+    <string name="settings_label">Movauncherin asetukset</string>
 </resources>

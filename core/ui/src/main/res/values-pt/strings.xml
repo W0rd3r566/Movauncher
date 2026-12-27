@@ -10,8 +10,8 @@
     <string name="home_full">A tela inicial está cheia</string>
     <string name="folder_default_name">Pasta</string>
     <string name="popup_widgets">Widgets</string>
-    <string name="notice_work_apps_need_default">Defina o ARK-Launcher como tela inicial padrão para pausar os apps de trabalho.</string>
-    <string name="notice_private_space_needs_default">Defina o ARK-Launcher como tela inicial padrão para bloquear ou desbloquear o espaço privado.</string>
+    <string name="notice_work_apps_need_default">Defina o Movauncher como tela inicial padrão para pausar os apps de trabalho.</string>
+    <string name="notice_private_space_needs_default">Defina o Movauncher como tela inicial padrão para bloquear ou desbloquear o espaço privado.</string>
     <string name="notice_change_not_saved">Não foi possível salvar a alteração. Nada foi alterado.</string>
     <string name="notice_profile_not_read">Não foi possível abrir um perfil, por isso o launcher mudou para outro perfil.</string>
     <string name="edit_title">Editar</string>

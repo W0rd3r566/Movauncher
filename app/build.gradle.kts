@@ -22,8 +22,8 @@ android {
     defaultConfig {
         manifestPlaceholders["appLabel"] = "@string/app_name"
         applicationId = "org.w0rd3r.movauncher"
-        versionCode = 80
-        versionName = "1.4.0"
+        versionCode = 81
+        versionName = "1.5.0-rc1"
     }
 
     // F-Droid rejects the Play "Dependency metadata" signing block AGP adds by default.

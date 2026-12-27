@@ -69,18 +69,18 @@ class DefaultLauncherRowTest {
         show(true)
         tap()
         assertThat(attempted).containsExactly(Settings.ACTION_HOME_SETTINGS, Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS).inOrder()
-        compose.onNodeWithText("ARK-Launcher is your default launcher. Tap to change.").assertExists()
+        compose.onNodeWithText("Movauncher is your default launcher. Tap to change.").assertExists()
     }
 
     @Test fun anUnselectedHomeRequestsTheRoleAndDescribesIt() {
         show(false)
-        compose.onNodeWithText("Tap to set ARK-Launcher as your home app").assertExists()
+        compose.onNodeWithText("Tap to set Movauncher as your home app").assertExists()
         tap()
         assertThat(attempted).containsExactly(compose.activity.getSystemService(RoleManager::class.java).createRequestRoleIntent(RoleManager.ROLE_HOME).action)
     }
 
     @Test fun theCurrentHomeDescribesHowToChangeIt() {
         show(true)
-        compose.onNodeWithText("ARK-Launcher is your default launcher. Tap to change.").assertExists()
+        compose.onNodeWithText("Movauncher is your default launcher. Tap to change.").assertExists()
     }
 }

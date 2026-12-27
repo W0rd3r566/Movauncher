@@ -2,4 +2,5 @@
 <resources>
     <!-- Neutral, not the base colour: the splash is drawn before any code can read the user's choice. -->
     <color name="splash_background">#FAFAFA</color>
+    <color name="mova_ink">#13102E</color>
 </resources>

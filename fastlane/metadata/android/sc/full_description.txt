@@ -1,4 +1,4 @@
-ARK-Launcher est un'aviadore de aplicatziones pro Android, modernu e lèbiu, fatu de su totu cun Jetpack Compose e Material 3. Est a disponimentu in inglesu, finlandesu, tedescu, ispagnolu, frantzesu, polacu, portoghesu, russu, isvedesu, turcu e sardu, e funtzionat comente aviadore indipendente pro chie si siat.
+Movauncher est un'aviadore de aplicatziones pro Android, modernu e lèbiu, fatu de su totu cun Jetpack Compose e Material 3. Est a disponimentu in inglesu, finlandesu, tedescu, ispagnolu, frantzesu, polacu, portoghesu, russu, isvedesu, turcu e sardu, e funtzionat comente aviadore indipendente pro chie si siat.
 
 Funtziones:
 

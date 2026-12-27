@@ -3,5 +3,5 @@
     <string name="app_name">Movauncher</string>
     <string name="set_default_launcher">Definir como tela inicial padrão</string>
     <string name="default_launcher_active">Tela inicial padrão ativa</string>
-    <string name="settings_label">Configurações do ARK-Launcher</string>
+    <string name="settings_label">Configurações do Movauncher</string>
 </resources>

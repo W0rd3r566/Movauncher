@@ -1,11 +1,11 @@
-# ARK-Launcherin tietosuojaseloste
+# Movauncherin tietosuojaseloste
 
-*Päivitetty: 24.11.2026 · koskee ARK-Launcherin versiota 1.3.0 ja uudempia
+*Päivitetty: 24.11.2026 · koskee Movauncherin versiota 1.3.0 ja uudempia
 ([version 0.9.2 seloste](https://github.com/jrs8205/ARK-launcher/blob/v0.9.2/PRIVACY.fi.md))*
 
 *This policy in English: [PRIVACY.md](PRIVACY.md)*
 
-ARK-Launcher on ilmainen, avoimen lähdekoodin Android-kotinäyttö (Apache 2.0).
+Movauncher on ilmainen, avoimen lähdekoodin Android-kotinäyttö (Apache 2.0).
 Tämä seloste kuvaa tarkalleen, mitä tietoja sovellus käsittelee. Lähdekoodi on
 julkinen, joten jokaisen väitteen voi tarkistaa itse:
 <https://github.com/jrs8205/ARK-launcher>.
@@ -86,7 +86,7 @@ latauksia.
 Kumpikaan pyyntö ei sisällä tilitietoja, evästeitä tai mainostunnisteita.
 Kuten kaikki internet-liikenne, ne väistämättä paljastavat IP-osoitteesi
 palvelimelle; pyynnöt tunnistautuvat yleisluontoisella
-`ARK-Launcher/<versio>`-User-Agent-otsakkeella, jossa ei ole laitetietoja.
+`Movauncher/<versio>`-User-Agent-otsakkeella, jossa ei ole laitetietoja.
 
 ## Luvat
 
@@ -119,7 +119,7 @@ käänteisgeokoodauspalveluille.
 
 ## Lapset
 
-ARK-Launcher on yleiskäyttöinen apuohjelma, jossa ei ole omaa sisältöä,
+Movauncher on yleiskäyttöinen apuohjelma, jossa ei ole omaa sisältöä,
 mainoksia eikä ostoja. Sitä ei ole suunnattu lapsille, eikä se tietoisesti
 kerää henkilötietoja lapsilta — eikä keneltäkään muultakaan: sovelluksessa ei
 ole tilejä, eikä se kerää henkilötietoja lainkaan.

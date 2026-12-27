@@ -3,5 +3,5 @@
     <string name="app_name">Movauncher</string>
     <string name="set_default_launcher">Ange som startskärmsapp</string>
     <string name="default_launcher_active">Används som startskärmsapp</string>
-    <string name="settings_label">Inställningar för ARK-Launcher</string>
+    <string name="settings_label">Inställningar för Movauncher</string>
 </resources>

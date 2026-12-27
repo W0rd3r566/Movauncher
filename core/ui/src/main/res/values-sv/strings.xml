@@ -10,8 +10,8 @@
     <string name="home_full">Startskärmen är full</string>
     <string name="folder_default_name">Mapp</string>
     <string name="popup_widgets">Widgetar</string>
-    <string name="notice_work_apps_need_default">Ange ARK-Launcher som startskärmsapp för att kunna pausa jobbappar.</string>
-    <string name="notice_private_space_needs_default">Ange ARK-Launcher som startskärmsapp för att kunna låsa eller låsa upp privat utrymme.</string>
+    <string name="notice_work_apps_need_default">Ange Movauncher som startskärmsapp för att kunna pausa jobbappar.</string>
+    <string name="notice_private_space_needs_default">Ange Movauncher som startskärmsapp för att kunna låsa eller låsa upp privat utrymme.</string>
     <string name="notice_change_not_saved">Ändringen kunde inte sparas. Ingenting ändrades.</string>
     <string name="notice_profile_not_read">En profil kunde inte öppnas, så en annan profil togs i bruk i stället.</string>
     <string name="edit_title">Redigera</string>

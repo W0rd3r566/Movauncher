@@ -12,7 +12,7 @@ import java.io.File
  * its lists (hidden apps, the app pickers, the drawer folders) said a work app's bare name.
  */
 class WorkProfileMarksProvidedTest {
-    private val activities = File("src/main/kotlin/org/movauncher/launcher")
+    private val activities = File("src/main/kotlin/org/w0rd3r/movauncher")
 
     /** The windows that list apps of every profile. */
     private val listingApps = listOf("LauncherActivity.kt", "SettingsActivity.kt")

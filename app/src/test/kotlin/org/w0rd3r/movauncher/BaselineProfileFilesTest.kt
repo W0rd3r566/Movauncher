@@ -25,15 +25,15 @@ class BaselineProfileFilesTest {
 
     @Test fun theBaselineProfileCoversTheHomeScreenAndTheAppDrawer() {
         val rules = rules("baseline-prof.txt")
-        assertCovers(rules, "org/movauncher/launcher/LauncherActivity")
-        assertCovers(rules, "org/movauncher/launcher/ui/LauncherShell")
-        assertCovers(rules, "org/movauncher/launcher/feature/home/Workspace")
-        assertCovers(rules, "org/movauncher/launcher/feature/appdrawer/AppDrawerScreen")
+        assertCovers(rules, "org/w0rd3r/movauncher/LauncherActivity")
+        assertCovers(rules, "org/w0rd3r/movauncher/ui/LauncherShell")
+        assertCovers(rules, "org/w0rd3r/movauncher/feature/home/Workspace")
+        assertCovers(rules, "org/w0rd3r/movauncher/feature/appdrawer/AppDrawerScreen")
     }
 
     @Test fun theStartupProfileListsTheColdStart() {
         val rules = rules("startup-prof.txt")
-        assertCovers(rules, "org/movauncher/launcher/LauncherActivity")
-        assertCovers(rules, "org/movauncher/launcher/feature/home/")
+        assertCovers(rules, "org/w0rd3r/movauncher/LauncherActivity")
+        assertCovers(rules, "org/w0rd3r/movauncher/feature/home/")
     }
 }

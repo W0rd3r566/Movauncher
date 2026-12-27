@@ -1,79 +1,20 @@
-# ARK-Launcher
+# Movauncher
 
-[![Latest release](https://img.shields.io/github/v/release/jrs8205/ARK-launcher?sort=semver)](https://github.com/jrs8205/ARK-launcher/releases/latest)
-[![F-Droid](https://img.shields.io/f-droid/v/org.w0rd3r.movauncher)](https://f-droid.org/packages/org.w0rd3r.movauncher/)
-[![Aptoide](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fws75.aptoide.com%2Fapi%2F7%2Fapp%2FgetMeta%3Fpackage_name%3Dorg.w0rd3r.movauncher&query=%24.data.file.vername&label=Aptoide&prefix=v)](https://ark-launcher.en.aptoide.com/app)
-[![APKPure](https://img.shields.io/badge/APKPure-available-blue)](https://apkpure.com/p/org.w0rd3r.movauncher)
-[![SourceForge](https://img.shields.io/badge/SourceForge-mirror-blue)](https://sourceforge.net/projects/ark-launcher/)
-[![VirusTotal](https://img.shields.io/badge/VirusTotal-1.4.0%3A%200%20%2F%2059-brightgreen)](https://www.virustotal.com/gui/file/44d0ceb71504e0a20a1333561de681517ea312f71fc235e9a88dffb0dd2bc70a)
-[![License: Apache-2.0](https://img.shields.io/github/license/jrs8205/ARK-launcher)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/jrs8205/ARK-launcher/total)](https://github.com/jrs8205/ARK-launcher/releases)
-[![Built with Jetpack Compose](https://img.shields.io/badge/Built%20with-Jetpack%20Compose-4285F4)](https://developer.android.com/jetpack/compose)
+A Kotlin and Jetpack Compose home screen for Android. This is an independent fork of
+[ARK-Launcher](https://github.com/jrs8205/ARK-launcher). See [NOTICE](NOTICE) for attribution.
 
-A modern, lightweight Android home-screen launcher built entirely with **Jetpack Compose**.
-It speaks **English, Finnish, German, Spanish, French, Polish, Portuguese, Russian, Sardinian, Swedish and Turkish**
-(English is the fallback) and shares the visual identity of the
-**Arkikeskus** app, but works as a standalone launcher for anyone.
+## Studio preview · 1.5.0-rc1
 
-> Status: early but daily-driven. Built from scratch on a current Kotlin/Compose stack.
+Open **Settings → Appearance** to preview a look before applying it. Colours, icon masks,
+labels, icon size and dock tint can also be tuned separately. The wallpaper option follows
+the system wallpaper palette. Themed launcher icons are available on Android 13 and later.
 
-📖 **New here?** The **[Wiki](https://github.com/jrs8205/ARK-launcher/wiki)** has the full user guide —
-[setup](https://github.com/jrs8205/ARK-launcher/wiki/Getting-Started),
-[features](https://github.com/jrs8205/ARK-launcher/wiki/Features),
-[icon packs](https://github.com/jrs8205/ARK-launcher/wiki/Icon-Packs),
-[backup](https://github.com/jrs8205/ARK-launcher/wiki/Backup-and-Restore) and a
-[FAQ](https://github.com/jrs8205/ARK-launcher/wiki/FAQ).
+Install a trusted APK from [GitHub Actions](https://github.com/W0rd3r566/Movauncher/actions)
+and choose Movauncher under Android's default home app settings. The debug variant installs
+separately. Export your layout before replacing a previous build.
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/screenshots/home.png" width="24%" alt="Home screen with a widget" />
-  <img src="docs/screenshots/drawer.png" width="24%" alt="App drawer with search" />
-  <img src="docs/screenshots/widgets.png" width="24%" alt="Widget picker with search" />
-  <img src="docs/screenshots/settings.png" width="24%" alt="Settings" />
-</p>
-
-## Download
-
-Download the latest signed APK from the
-[**Releases**](https://github.com/jrs8205/ARK-launcher/releases/latest) page and open it on
-your device to install. To update, install the newer APK from the same page (Settings ▸ About and feedback ▸
-"Check for updates" opens it), or let Obtainium do it for you (below). Every release is also
-mirrored on [**SourceForge**](https://sourceforge.net/projects/ark-launcher/).
-
-Every release APK is checked on VirusTotal before it is published:
-[**VirusTotal scan of 1.4.0**](https://www.virustotal.com/gui/file/44d0ceb71504e0a20a1333561de681517ea312f71fc235e9a88dffb0dd2bc70a)
-(none of 67 engines flags it).
-
-ARK-Launcher is also on [**F-Droid**](https://f-droid.org/packages/org.w0rd3r.movauncher/).
-F-Droid builds it from source and ships the same signed APK as GitHub, so you can switch between
-them without reinstalling. New versions reach F-Droid a few days after GitHub.
-
-Requires **Android 11 (API 30)** or newer.
-
-**Registered with Google.** The package name and signing key are registered in Google's Android
-Developer Console, so the app keeps installing as usual under Google's new [sideloading
-rules](https://developer.android.com/developer-verification).
-
-### Auto-updates with Obtainium
-
-Prefer an app-store-style experience with automatic updates? Install
-[**Obtainium**](https://github.com/ImranR98/Obtainium) and add this repository as an app source:
-
-```
-https://github.com/jrs8205/ARK-launcher
-```
-
-Obtainium watches the Releases page and updates the launcher for you.
-
-## Feedback & questions
-
-Questions, ideas, and general chat are all welcome in
-[**GitHub Discussions**](https://github.com/jrs8205/ARK-launcher/discussions) or the
-[**r/ArkLauncher**](https://www.reddit.com/r/ArkLauncher/) community — in English or Finnish; release
-news goes out on the [**Telegram channel**](https://t.me/ARKLauncherUpdates).
-Found a bug? Please [open an issue](https://github.com/jrs8205/ARK-launcher/issues) instead.
-Discussions, the channel and Reddit are also linked in the app: **Settings ▸ About and feedback**.
+[Report an issue](https://github.com/W0rd3r566/Movauncher/issues) with your Android version,
+build number and steps to reproduce. Keep personal information out of screenshots.
 
 ## Features
 
@@ -175,7 +116,7 @@ Discussions, the channel and Reddit are also linked in the app: **Settings ▸ A
   switched off, and the date's format chosen: automatic, short or numbers.
 - **Hide the system navigation bar** on the home screen and the app drawer (swipe up from the bottom
   edge to show it for a moment).
-- **Screensaver** — ARK-Launcher can be chosen as Android's screensaver (Settings ▸ Display ▸ Screen
+- **Screensaver** — Movauncher can be chosen as Android's screensaver (Settings ▸ Display ▸ Screen
   saver) for a phone that is charging or docked: six styles (Glow, Minimal, Night, Ring, Gauges, Edge)
   with a large clock, the date, the next alarm, the battery's level and charging power, and the icons of
   unread notifications. The Screensaver page in the launcher's settings previews every style and holds
@@ -228,13 +169,6 @@ Requirements: `minSdk 30`.
   `ui` (shared Compose components, popups, the expressive theme), `designsystem`, `launcher`.
 - `feature/*` — `home` (workspace + dock + widgets), `appdrawer`, `settings`, `backup`, `screensaver`.
 
-## Support development
-
-If ARK-Launcher is useful to you, you can support its development:
-
-- [GitHub Sponsors](https://github.com/sponsors/jrs8205) — monthly or one-time
-- [Buy Me a Coffee](https://buymeacoffee.com/jrs8205) — no sign-up needed
-
 ## License
 
 Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE).
@@ -242,12 +176,3 @@ Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE).
 This project adapts design/architecture patterns (re-implemented in Compose) from the
 Android Open Source Project's **Launcher3** (also Apache-2.0); see [NOTICE](NOTICE) for attribution.
 
-## Contributing
-
-Issues and pull requests are welcome — for feature ideas, consider starting a
-[Discussion](https://github.com/jrs8205/ARK-launcher/discussions) first. By contributing you agree
-your contributions are licensed under the project's Apache-2.0 license.
-
-**Translations welcome.** English and Finnish are maintained by the author; the other languages
-have not been reviewed by native speakers yet, so corrections from native speakers are
-especially appreciated — edit the `values-<lang>/strings.xml` files (one per module) and open a pull request.

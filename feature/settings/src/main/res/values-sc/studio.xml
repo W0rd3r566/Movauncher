@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_title">Istùdiu de istile</string>
+    <string name="studio_desc">Proa is iconas, is etichetas e sa barra</string>
+    <string name="studio_apply">Àplica istile</string>
+    <string name="studio_reset">Annulla is càmbios</string>
+    <string name="studio_presets">Istiles</string>
+    <string name="studio_preview">Anteprima de sa pàgina printzipale</string>
+    <string-array name="studio_names">
+        <item>Iris</item>
+        <item>Menta</item>
+        <item>Frore</item>
+        <item>Tinta</item>
+    </string-array>
+</resources>

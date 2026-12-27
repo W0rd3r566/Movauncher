@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_title">Stilstudio</string>
+    <string name="studio_desc">Prova ikoner, etiketter och dockan</string>
+    <string name="studio_apply">Använd stil</string>
+    <string name="studio_reset">Ångra ändringar</string>
+    <string name="studio_presets">Stilar</string>
+    <string name="studio_preview">Förhandsvisning av startskärmen</string>
+    <string-array name="studio_names">
+        <item>Iris</item>
+        <item>Mynta</item>
+        <item>Blomma</item>
+        <item>Bläck</item>
+    </string-array>
+</resources>

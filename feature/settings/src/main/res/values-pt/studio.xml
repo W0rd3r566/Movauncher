@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_title">Estúdio de estilo</string>
+    <string name="studio_desc">Experimente ícones, etiquetas e a barra inferior</string>
+    <string name="studio_apply">Aplicar estilo</string>
+    <string name="studio_reset">Descartar alterações</string>
+    <string name="studio_presets">Estilos</string>
+    <string name="studio_preview">Prévia do ecrã inicial</string>
+    <string-array name="studio_names">
+        <item>Íris</item>
+        <item>Menta</item>
+        <item>Flor</item>
+        <item>Tinta</item>
+    </string-array>
+</resources>

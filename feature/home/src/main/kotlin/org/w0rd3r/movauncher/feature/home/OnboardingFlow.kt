@@ -71,7 +71,7 @@ import org.w0rd3r.movauncher.ui.LauncherIcons
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.w0rd3r.movauncher.ui.expressive.pressSpring
 
-/** The Arkikeskus brand colors the aurora blobs drift in (fixed — independent of the theme). */
+/** The Movauncher brand colors the aurora blobs drift in (fixed — independent of the theme). */
 private val AURORA_BASE = Color(0xFF13102E)
 private val AURORA_BLUE = Color(0xFF6441B0)
 private val AURORA_GREEN = Color(0xFF14645C)

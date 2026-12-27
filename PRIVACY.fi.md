@@ -8,7 +8,7 @@
 Movauncher on ilmainen, avoimen lähdekoodin Android-kotinäyttö (Apache 2.0).
 Tämä seloste kuvaa tarkalleen, mitä tietoja sovellus käsittelee. Lähdekoodi on
 julkinen, joten jokaisen väitteen voi tarkistaa itse:
-<https://github.com/jrs8205/ARK-launcher>.
+<https://github.com/W0rd3r566/Movauncher>.
 
 ## Lyhyt versio
 
@@ -128,4 +128,4 @@ ole tilejä, eikä se kerää henkilötietoja lainkaan.
 
 Tähän selosteeseen tehtävät muutokset tehdään julkisessa repositoriossa, jossa
 koko muutoshistoria on näkyvissä. Kysymykset ja ilmoitukset:
-<https://github.com/jrs8205/ARK-launcher/issues>.
+<https://github.com/W0rd3r566/Movauncher/issues>.

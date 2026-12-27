@@ -62,7 +62,7 @@ class ChargeStart @Inject constructor(@ApplicationContext private val context: C
         const val SCREENSAVER_ACTIVATE_ON_SLEEP = "screensaver_activate_on_sleep"
         const val SCREENSAVER_COMPONENTS = "screensaver_components"
 
-        const val WAKE_LOCK_TAG = "ArkLauncher:chargeStart"
+        const val WAKE_LOCK_TAG = "Movauncher:chargeStart"
         const val WAKE_HOLD_MILLIS = 1_000L
     }
 }

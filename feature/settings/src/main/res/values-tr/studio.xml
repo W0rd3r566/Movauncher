@@ -1,0 +1,14 @@
+<resources>
+    <string name="studio_title">Stil stüdyosu</string>
+    <string name="studio_desc">Simgeleri, etiketleri ve alt çubuğu birlikte dene</string>
+    <string name="studio_apply">Stili uygula</string>
+    <string name="studio_reset">Değişiklikleri iptal et</string>
+    <string name="studio_presets">Stiller</string>
+    <string name="studio_preview">Ana ekran önizlemesi</string>
+    <string-array name="studio_names">
+        <item>İris</item>
+        <item>Nane</item>
+        <item>Çiçek</item>
+        <item>Mürekkep</item>
+    </string-array>
+</resources>

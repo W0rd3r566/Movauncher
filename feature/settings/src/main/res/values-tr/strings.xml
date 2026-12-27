@@ -219,9 +219,9 @@
     <string name="settings_feedback">Geri bildirim</string>
     <string name="settings_feedback_discussions">Geri bildirim ve tartışma</string>
     <string name="settings_feedback_discussions_desc">Sorular ve fikirler — GitHub Issues</string>
-    <string name="settings_feedback_telegram">Telegram kanalı</string>
+    <string name="settings_feedback_telegram">ARK · Telegram kanalı</string>
     <string name="settings_feedback_telegram_desc">Sürüm haberleri — t.me/ARKLauncherUpdates</string>
-    <string name="settings_feedback_reddit">Reddit topluluğu</string>
+    <string name="settings_feedback_reddit">ARK · Reddit topluluğu</string>
     <string name="settings_feedback_reddit_desc">Gönderiler ve tartışma — r/ArkLauncher</string>
     <string name="settings_support_title">ARK-Launcher\'ı destekle</string>
     <string name="settings_support_text">ARK-Launcher ücretsiz ve açık kaynaklıdır ve öyle kalacak. Telefonunuzu daha hoş hale getiriyorsa bana bir kahve ısmarlayabilir veya çalışmayı destekleyebilirsiniz.</string>

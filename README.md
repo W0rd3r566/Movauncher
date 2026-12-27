@@ -175,4 +175,3 @@ Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE).
 
 This project adapts design/architecture patterns (re-implemented in Compose) from the
 Android Open Source Project's **Launcher3** (also Apache-2.0); see [NOTICE](NOTICE) for attribution.
-

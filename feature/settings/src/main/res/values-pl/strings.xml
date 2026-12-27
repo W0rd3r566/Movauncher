@@ -225,9 +225,9 @@
     <string name="settings_feedback">Opinie</string>
     <string name="settings_feedback_discussions">Opinie i dyskusje</string>
     <string name="settings_feedback_discussions_desc">Pytania i pomysły — GitHub Issues</string>
-    <string name="settings_feedback_telegram">Kanał Telegram</string>
+    <string name="settings_feedback_telegram">ARK · Kanał Telegram</string>
     <string name="settings_feedback_telegram_desc">Informacje o wydaniach — t.me/ARKLauncherUpdates</string>
-    <string name="settings_feedback_reddit">Społeczność na Reddicie</string>
+    <string name="settings_feedback_reddit">ARK · Społeczność na Reddicie</string>
     <string name="settings_feedback_reddit_desc">Posty i dyskusja — r/ArkLauncher</string>
     <string name="settings_support_title">Wesprzyj ARK-Launcher</string>
     <string name="settings_support_text">ARK-Launcher jest darmowy i open source i taki pozostanie. Jeśli ulepsza Twój telefon, możesz postawić mi kawę lub sponsorować pracę.</string>

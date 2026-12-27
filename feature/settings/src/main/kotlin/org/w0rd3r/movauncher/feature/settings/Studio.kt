@@ -156,7 +156,9 @@ private fun StudioSlider(label: String, value: Float, range: ClosedFloatingPoint
         Box(Modifier.weight(1f)) { StudioLabel(label) }
         Text("${(100 * value).roundToInt()}%")
     }
-    Slider(value, { change((it * 100).roundToInt() / 100f) }, valueRange = range,
+    val slider = remember(range) { SliderState(value, 0, range) }
+    slider.value = value
+    Slider(state = slider, onValueChange = { change((it * 100).roundToInt() / 100f) },
         modifier = Modifier.semantics { contentDescription = label })
 }
 

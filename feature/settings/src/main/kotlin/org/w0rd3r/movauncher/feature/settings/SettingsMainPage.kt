@@ -90,12 +90,12 @@ internal fun SettingsMainPage(
                 Modifier.size(52.dp).background(androidx.compose.ui.graphics.Color(0xFF13102E), RoundedCornerShape(18.dp)),
             )
             Text(
-            text = stringResource(R.string.settings_title),
-            color = p.text,
-            fontSize = 31.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.3).sp,
-            modifier = Modifier.weight(1f).padding(start = 14.dp, top = 10.dp, bottom = 6.dp),
+                text = stringResource(R.string.settings_title),
+                color = p.text,
+                fontSize = 31.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = (-0.3).sp,
+                modifier = Modifier.weight(1f).padding(start = 14.dp, top = 10.dp, bottom = 6.dp),
             )
         }
         if (editingProfile != null) {

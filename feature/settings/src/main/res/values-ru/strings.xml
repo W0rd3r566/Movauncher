@@ -225,12 +225,12 @@
     <string name="settings_feedback">Обратная связь</string>
     <string name="settings_feedback_discussions">Отзывы и обсуждения</string>
     <string name="settings_feedback_discussions_desc">Вопросы и идеи — GitHub Issues</string>
-    <string name="settings_feedback_telegram">Канал в Telegram</string>
+    <string name="settings_feedback_telegram">ARK · Канал в Telegram</string>
     <string name="settings_feedback_telegram_desc">Новости о выпусках — t.me/ARKLauncherUpdates</string>
-    <string name="settings_feedback_reddit">Сообщество в Reddit</string>
+    <string name="settings_feedback_reddit">ARK · Сообщество в Reddit</string>
     <string name="settings_feedback_reddit_desc">Посты и обсуждение — r/ArkLauncher</string>
     <string name="settings_support_title">Поддержать ARK-Launcher</string>
-    <string name="settings_support_text">ARK-Launcher бесплатен, имеет открытый исходный код и останется таким. Если он делает ваш телефон приятнее, вы можете угостить меня кофе или спонсировать работу.</string>
+    <string name="settings_support_text">Movauncher основан на ARK-Launcher. Эти ссылки ведут на страницы поддержки автора исходного проекта.</string>
     <string name="settings_support_github">Спонсировать на GitHub</string>
     <string name="settings_support_coffee">Угостить кофе</string>
     <string name="settings_support_paypal">PayPal</string>

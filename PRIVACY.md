@@ -8,7 +8,7 @@
 Movauncher is a free, open-source Android home-screen launcher (Apache 2.0).
 This policy describes exactly what data the app handles. The source code is
 public, so every claim here can be verified:
-<https://github.com/jrs8205/ARK-launcher>.
+<https://github.com/W0rd3r566/Movauncher>.
 
 ## The short version
 
@@ -117,4 +117,4 @@ accounts and collects no personal data at all.
 
 Changes to this policy are made in the public repository, where the full
 history is visible. Questions and reports:
-<https://github.com/jrs8205/ARK-launcher/issues>.
+<https://github.com/W0rd3r566/Movauncher/issues>.

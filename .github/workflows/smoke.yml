@@ -1,0 +1,40 @@
+name: Device smoke
+on:
+  push:
+    branches: [codex/studio-smoke-1]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52167797038
+          github-token: ${{ github.token }}
+          name: studio-debug
+          path: candidate
+      - name: Prepare disposable emulator
+        run: |
+          sudo chown "$USER" /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager 'system-images;android-35;google_apis;x86_64' emulator
+          echo no | avdmanager create avd -n test -k 'system-images;android-35;google_apis;x86_64' -d pixel_6
+      - name: Check onboarding, home and styles
+        run: |
+          mkdir -p shots
+          "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim > shots/boot.log 2>&1 &
+          timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install candidate/app-debug.apk
+          python3 scripts/studio-smoke.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-preview
+          path: shots

@@ -75,6 +75,7 @@ internal fun baseColourName(key: String): Int = when (key) {
 /** The Appearance page. */
 @Composable
 internal fun AppearanceRows(s: LauncherSettings, actions: SettingsActions) {
+    StudioEntry(s, actions)
     SettingRow("AP1") { BaseColourCard(selected = s.baseColour, onPick = actions::setBaseColour) }
     SettingRow("AP2") {
         SwitchRow(

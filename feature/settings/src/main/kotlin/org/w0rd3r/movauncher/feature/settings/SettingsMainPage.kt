@@ -84,14 +84,20 @@ internal fun SettingsMainPage(
             .padding(horizontal = 16.dp)
             .padding(bottom = 24.dp),
     ) {
-        Text(
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.foundation.Image(
+                painterResource(org.w0rd3r.movauncher.ui.R.drawable.mova_mark), null,
+                Modifier.size(52.dp).background(androidx.compose.ui.graphics.Color(0xFF13102E), RoundedCornerShape(18.dp)),
+            )
+            Text(
             text = stringResource(R.string.settings_title),
             color = p.text,
             fontSize = 31.sp,
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = (-0.3).sp,
-            modifier = Modifier.padding(start = 6.dp, top = 10.dp, bottom = 6.dp),
-        )
+            modifier = Modifier.weight(1f).padding(start = 14.dp, top = 10.dp, bottom = 6.dp),
+            )
+        }
         if (editingProfile != null) {
             Text(
                 text = stringResource(R.string.settings_profile_editing, editingProfile),
@@ -112,6 +118,8 @@ internal fun SettingsMainPage(
 
             SettingsCategory.entries.forEach { category ->
                 // Appearance says which colour is chosen; the other rows say what their page holds.
+                if (category == SettingsCategory.PROFILES || category == SettingsCategory.GESTURES ||
+                    category == SettingsCategory.PERMISSIONS) Spacer(Modifier.height(12.dp))
                 val summary = if (category == SettingsCategory.APPEARANCE) {
                     stringResource(R.string.settings_cat_appearance_summary_value, stringResource(baseColourName(baseColour)))
                 } else {
@@ -167,6 +175,7 @@ internal fun CategoryRow(
     onClick: () -> Unit,
 ) {
     val p = LocalExpressivePalette.current
+    val featured = category == SettingsCategory.APPEARANCE
     val inGroup = LocalInExpressiveGroup.current
     val interaction = remember { MutableInteractionSource() }
     val press = rememberPressScale(interaction)
@@ -185,33 +194,33 @@ internal fun CategoryRow(
                         .clip(groupShape(GroupPosition.Only))
                 },
             )
-            .background(p.surfaceHi)
+            .background(if (featured) p.container else p.surfaceHi)
             .clickable(interactionSource = interaction, indication = LocalIndication.current, role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
+            .heightIn(min = if (featured) 84.dp else 68.dp)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
-                .background(p.fill, RoundedCornerShape(12.dp)),
+                .size(if (featured) 48.dp else 40.dp)
+                .background(if (featured) p.fill else p.container, RoundedCornerShape(if (featured) 26.dp else 15.dp)),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = painterResource(category.icon),
                 contentDescription = null,
-                tint = p.onFill,
+                tint = if (featured) p.onFill else p.onContainer,
                 modifier = Modifier.size(22.dp),
             )
         }
         Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
-            Text(stringResource(category.title), color = p.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Text(summary, color = p.dim, fontSize = 12.5.sp)
+            Text(stringResource(category.title), color = if (featured) p.onContainer else p.text, fontSize = if (featured) 20.sp else 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(summary, color = if (featured) p.onContainer else p.dim, fontSize = 13.sp)
         }
         Icon(
             painter = painterResource(LauncherIcons.ChevronRight),
             contentDescription = null,
-            tint = p.faint,
+            tint = if (featured) p.onContainer else p.dim,
             modifier = Modifier.size(22.dp),
         )
     }

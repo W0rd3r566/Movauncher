@@ -12,6 +12,18 @@ import org.junit.Test
  * nothing by itself), keeps to its slider's range, and travels in the backup with its own type.
  */
 class AppearanceSettingsTest {
+    @Test fun studioPresetsRoundTripWithoutMovingApps() = runTest {
+        val repo = newRepository()
+        val initial = repo.settings.first()
+        for (look in org.w0rd3r.movauncher.model.StudioLook.presets) {
+            repo.applyStudioLook(look)
+            val result = repo.settings.first()
+            assertThat(org.w0rd3r.movauncher.model.StudioLook.current(result)).isEqualTo(look)
+            assertThat(result.homeColumns).isEqualTo(initial.homeColumns)
+            assertThat(result.homeRows).isEqualTo(initial.homeRows)
+        }
+    }
+
     private fun newRepository() = SettingsRepository(InMemoryDataStore())
     private val blue = 0xFF42A5F5.toInt()
 

@@ -20,18 +20,21 @@ internal fun FeedbackRows(onOpen: (String) -> Unit) {
         ExpressiveActionRow(
             label = stringResource(R.string.settings_feedback_discussions),
             description = stringResource(R.string.settings_feedback_discussions_desc),
+            trailingIcon = R.drawable.brand_github,
         ) { onOpen(DISCUSSIONS_URL) }
     }
     SettingRow("FB2") {
         ExpressiveActionRow(
             label = stringResource(R.string.settings_feedback_telegram),
             description = stringResource(R.string.settings_feedback_telegram_desc),
+            trailingIcon = R.drawable.brand_telegram,
         ) { onOpen(TELEGRAM_URL) }
     }
     SettingRow("FB3") {
         ExpressiveActionRow(
             label = stringResource(R.string.settings_feedback_reddit),
             description = stringResource(R.string.settings_feedback_reddit_desc),
+            trailingIcon = R.drawable.brand_reddit,
         ) { onOpen(REDDIT_URL) }
     }
 }

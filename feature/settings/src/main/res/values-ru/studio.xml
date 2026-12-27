@@ -1,0 +1,9 @@
+<resources>
+    <string name="studio_title">Студия стиля</string>
+    <string name="studio_desc">Примерь иконки, подписи и фон дока</string>
+    <string name="studio_apply">Применить стиль</string>
+    <string name="studio_reset">Сбросить изменения</string>
+    <string name="studio_presets">Готовые стили</string>
+    <string name="studio_preview">Предпросмотр рабочего стола</string>
+    <string-array name="studio_names"><item>Ирис</item><item>Мята</item><item>Пион</item><item>Тушь</item></string-array>
+</resources>

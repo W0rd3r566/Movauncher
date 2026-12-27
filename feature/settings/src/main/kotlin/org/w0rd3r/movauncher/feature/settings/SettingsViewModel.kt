@@ -24,6 +24,7 @@ import org.w0rd3r.movauncher.data.DrawerFolder
 import org.w0rd3r.movauncher.data.IconPackInfo
 import org.w0rd3r.movauncher.data.IconPackRepository
 import org.w0rd3r.movauncher.data.SettingsRepository
+import org.w0rd3r.movauncher.model.StudioLook
 import org.w0rd3r.movauncher.data.PrivateSpaceRepository
 import org.w0rd3r.movauncher.data.profile.HomeProfileRepository
 import org.w0rd3r.movauncher.data.profile.writingForHomeProfile
@@ -203,6 +204,7 @@ internal class SettingsViewModel @Inject constructor(
     override fun setDrawerLabelColor(argb: Int?) = update { repository.setDrawerLabelColor(argb) }
     override fun setDrawerPictureDim(value: Float) = update { repository.setDrawerPictureDim(value) }
     override fun setFontFamily(font: String) = update { repository.setFontFamily(font) }
+    override fun applyStudioLook(look: StudioLook) = update { repository.applyStudioLook(look) }
     override fun setBaseColour(colour: String) = update { repository.setBaseColour(colour) }
     override fun setThemeAllIcons(value: Boolean) = update { repository.setThemeAllIcons(value) }
     override fun setFolderColumns(value: Int) = update { repository.setFolderColumns(value) }

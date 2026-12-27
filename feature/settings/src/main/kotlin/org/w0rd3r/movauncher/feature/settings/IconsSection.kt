@@ -130,7 +130,7 @@ internal fun IconsRows(s: LauncherSettings, iconPacks: List<IconPackInfo>, actio
 internal fun iconShapeTag(shape: IconShape): String = "icon-shape-${shape.id}"
 
 /** The name of an icon shape, in its own words. */
-private fun iconShapeNameRes(shape: IconShape): Int = when (shape) {
+internal fun iconShapeNameRes(shape: IconShape): Int = when (shape) {
     IconShape.SYSTEM -> R.string.icon_shape_system
     IconShape.CIRCLE -> R.string.icon_shape_circle
     IconShape.SQUIRCLE -> R.string.icon_shape_squircle
@@ -200,7 +200,7 @@ private fun IconShapeTile(shape: IconShape, selected: Boolean, onClick: () -> Un
 }
 
 /** The outline a tile draws: the shape's own, or for the system's the phone's icon mask. */
-private fun iconShapeOutline(shape: IconShape, sizePx: Float): android.graphics.Path =
+internal fun iconShapeOutline(shape: IconShape, sizePx: Float): android.graphics.Path =
     iconShapePath(shape, sizePx)
         ?: AdaptiveIconDrawable(ColorDrawable(android.graphics.Color.BLACK), null)
             .apply { setBounds(0, 0, sizePx.toInt(), sizePx.toInt()) }.iconMask

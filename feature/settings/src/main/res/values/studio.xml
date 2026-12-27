@@ -1,0 +1,9 @@
+<resources>
+    <string name="studio_title">Style studio</string>
+    <string name="studio_desc">Preview icons, labels and dock together</string>
+    <string name="studio_apply">Apply style</string>
+    <string name="studio_reset">Discard changes</string>
+    <string name="studio_presets">Looks</string>
+    <string name="studio_preview">Home screen preview</string>
+    <string-array name="studio_names"><item>Iris</item><item>Mint</item><item>Bloom</item><item>Ink</item></string-array>
+</resources>

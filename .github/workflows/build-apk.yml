@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: [m3-expressive, main]
+    branches: [m3-expressive, main, codex/movauncher-studio]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,18 @@ jobs:
           printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$STORE_PASSWORD" > keystore.properties
       - name: Build release APK
         run: chmod +x gradlew && ./gradlew :app:assembleRelease
+      - name: Verify APK certificate and package
+        run: |
+          set -euo pipefail
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          apk=app/build/outputs/apk/release/app-release.apk
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging"
+          grep -F "package: name='org.w0rd3r.movauncher'" "$RUNNER_TEMP/badging"
+          sha256sum "$apk"
+      - name: Remove temporary signing files
+        if: always()
+        run: rm -f release-src.p12 release.jks keystore.properties
       - uses: actions/upload-artifact@v4
         with:
           name: movauncher-apk

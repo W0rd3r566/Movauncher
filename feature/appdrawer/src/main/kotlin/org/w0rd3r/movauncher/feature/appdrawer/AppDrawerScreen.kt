@@ -174,7 +174,7 @@ import org.w0rd3r.movauncher.ui.expressive.ExpressiveSectionTitle
 import org.w0rd3r.movauncher.ui.expressive.ExpressiveTheme
 import org.w0rd3r.movauncher.ui.expressive.LocalExpressivePalette
 import org.w0rd3r.movauncher.ui.rememberHomeDragController
-import org.w0rd3r.movauncher.ui.expressive.PillShape
+import androidx.compose.animation.core.animateDpAsState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1079,6 +1079,8 @@ internal fun DrawerSearchField(
     modifier: Modifier = Modifier,
     placeholder: @Composable () -> Unit = { Text(stringResource(R.string.app_drawer_search_hint)) },
 ) {
+    var focused by remember { mutableStateOf(false) }
+    val corner by animateDpAsState(if (focused) 18.dp else 32.dp, label = "drawer search")
     TextField(
         value = query,
         onValueChange = onQueryChange,
@@ -1096,7 +1098,8 @@ internal fun DrawerSearchField(
                 }
             }
         },
-        shape = PillShape,
+        shape = RoundedCornerShape(corner),
+        leadingIcon = { Icon(painterResource(LauncherIcons.Search), null, tint = colors.content) },
         colors = TextFieldDefaults.colors(
             focusedContainerColor = colors.container,
             unfocusedContainerColor = colors.container,
@@ -1113,7 +1116,7 @@ internal fun DrawerSearchField(
                 backgroundColor = colors.selectionBackground,
             ),
         ),
-        modifier = modifier,
+        modifier = modifier.onFocusChanged { focused = it.isFocused },
     )
 }
 

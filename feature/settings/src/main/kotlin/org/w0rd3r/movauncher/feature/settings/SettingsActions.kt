@@ -3,6 +3,7 @@ package org.w0rd3r.movauncher.feature.settings
 import android.net.Uri
 import org.w0rd3r.movauncher.model.ClockDateFormat
 import org.w0rd3r.movauncher.model.IconShape
+import org.w0rd3r.movauncher.model.StudioLook
 import org.w0rd3r.movauncher.model.DockDrawerButton
 
 /**
@@ -40,6 +41,7 @@ internal interface SettingsActions {
     fun setDrawerLabelColor(argb: Int?)
     fun setDrawerPictureDim(value: Float)
     fun setFontFamily(font: String)
+    fun applyStudioLook(look: StudioLook)
     fun setBaseColour(colour: String)
     fun setThemeAllIcons(value: Boolean)
     fun setFolderColumns(value: Int)

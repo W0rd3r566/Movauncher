@@ -26,7 +26,7 @@ jobs:
         with:
           name: studio-debug
           path: app/build/outputs/apk/debug/*.apk
-      - run: ./gradlew :feature:settings:testDebugUnitTest :core:designsystem:testDebugUnitTest :app:testDebugUnitTest --continue
+      - run: ./gradlew :feature:settings:testDebugUnitTest :core:designsystem:testDebugUnitTest :app:testDebugUnitTest :core:data:testDebugUnitTest --tests "*AppearanceSettingsTest" --continue
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

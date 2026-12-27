@@ -23,6 +23,7 @@ import org.w0rd3r.movauncher.model.HomeProfile
 import org.w0rd3r.movauncher.model.IconShape
 import org.w0rd3r.movauncher.model.ClockDateFormat
 import org.w0rd3r.movauncher.model.LauncherSettings
+import org.w0rd3r.movauncher.model.StudioLook
 import org.w0rd3r.movauncher.model.DockDrawerButton
 import org.w0rd3r.movauncher.model.WallpaperLook
 import javax.inject.Inject
@@ -693,6 +694,19 @@ class SettingsRepository @Inject constructor(
 
     /** The launcher's font, one of [LauncherSettings.FONTS]; anything else reads back as the default. */
     suspend fun setFontFamily(font: String) = edit { it[Keys.FONT_FAMILY] = font }
+
+    /** One DataStore transaction so observers never see a half-applied style. */
+    suspend fun applyStudioLook(look: StudioLook) {
+        require(look.colour in LauncherSettings.BASE_COLOURS)
+        require(look.scale in MIN_ICON_SCALE..MAX_ICON_SCALE && look.dock in 0f..1f)
+        edit {
+            it[Keys.BASE_COLOUR] = look.colour
+            it[Keys.ICON_SHAPE] = look.shape.id
+            it[Keys.ICON_SCALE] = look.scale
+            it[Keys.SHOW_HOME_LABELS] = look.labels
+            it[Keys.DOCK_OPACITY] = look.dock
+        }
+    }
 
     /** The base colour, one of [LauncherSettings.BASE_COLOURS]; anything else reads back as the default. */
     suspend fun setBaseColour(colour: String) = edit { it[Keys.BASE_COLOUR] = colour }

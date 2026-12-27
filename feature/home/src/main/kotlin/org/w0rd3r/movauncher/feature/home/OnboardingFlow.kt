@@ -11,6 +11,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -69,10 +72,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.w0rd3r.movauncher.ui.expressive.pressSpring
 
 /** The Arkikeskus brand colors the aurora blobs drift in (fixed — independent of the theme). */
-private val AURORA_BASE = Color(0xFF111318)
-private val AURORA_BLUE = Color(0xFF1B53C0)
-private val AURORA_GREEN = Color(0xFF1E7D43)
-private val AURORA_AMBER = Color(0xFFB5530F)
+private val AURORA_BASE = Color(0xFF13102E)
+private val AURORA_BLUE = Color(0xFF6441B0)
+private val AURORA_GREEN = Color(0xFF14645C)
+private val AURORA_AMBER = Color(0xFF392678)
 
 /**
  * First-run intro shown once on a fresh install, over the whole home screen: welcome +
@@ -144,9 +147,10 @@ fun OnboardingFlow(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     repeat(3) { i ->
+                        val width by animateDpAsState(if (i == page) 22.dp else 8.dp, label = "step")
                         Box(
                             Modifier
-                                .size(8.dp)
+                                .width(width).height(8.dp)
                                 .background(
                                     if (i == page) Color.White else Color.White.copy(alpha = 0.35f),
                                     CircleShape,
@@ -212,10 +216,14 @@ private fun WelcomePage() {
         onPauseOrDispose { }
     }
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        androidx.compose.foundation.Image(
+            painterResource(org.w0rd3r.movauncher.ui.R.drawable.mova_mark),
+            contentDescription = null, modifier = Modifier.size(136.dp),
+        )
         Text(
             text = stringResource(R.string.onboarding_title),
             style = MaterialTheme.typography.headlineMedium,
@@ -250,12 +258,12 @@ private fun WelcomePage() {
     }
 }
 
-private val AURORA_GREEN_LIGHT = Color(0xFF8FD89E)
+private val AURORA_GREEN_LIGHT = Color(0xFF9CF8D9)
 
 @Composable
 private fun GesturesPage() {
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
@@ -357,7 +365,7 @@ private fun PermissionsPage(onContactsGranted: () -> Unit, onPhoneGranted: () ->
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 28.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 28.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(

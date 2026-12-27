@@ -1,0 +1,56 @@
+name: Device smoke
+on:
+  push:
+    branches: [codex/studio-smoke-3]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ANDROID_AVD_HOME: /home/runner/mova-avd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52169078939
+          github-token: ${{ github.token }}
+          name: movauncher-apk
+          path: candidate
+      - name: Prepare disposable emulator
+        run: |
+          sudo chown "$USER" /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager 'system-images;android-35;google_apis;x86_64' emulator
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n test -k 'system-images;android-35;google_apis;x86_64' -d pixel_6
+      - name: Check onboarding, home and styles
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb start-server
+          mkdir -p shots
+          avd_ini=$(find "$HOME" -name test.ini -print -quit)
+          test -f "$avd_ini"
+          export ANDROID_AVD_HOME=$(dirname "$avd_ini")
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim > shots/boot.log 2>&1 &
+          pid=$!
+          for n in {1..100}; do
+            kill -0 "$pid" || { tail -40 shots/boot.log; exit 1; }
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+            sleep 3
+          done
+          sleep 8
+          adb shell input keyevent 82
+          adb shell settings put system screen_off_timeout 600000
+          adb install candidate/app-release.apk
+          python3 scripts/studio-smoke.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: device-preview
+          path: shots

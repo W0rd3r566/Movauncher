@@ -23,8 +23,13 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_B64" | base64 -d > release.p12
-          printf 'storeFile=release.p12\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
+          echo "$KEYSTORE_B64" | base64 -d > release-src.p12
+          keytool -importkeystore -noprompt \
+            -srckeystore release-src.p12 -srcstoretype PKCS12 -srcstorepass "$STORE_PASSWORD" \
+            -srcalias "$KEY_ALIAS" -srckeypass "$KEY_PASSWORD" \
+            -destkeystore release.jks -deststoretype PKCS12 -deststorepass "$STORE_PASSWORD" \
+            -destkeypass "$STORE_PASSWORD" -destalias "$KEY_ALIAS"
+          printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$STORE_PASSWORD" > keystore.properties
       - name: Build release APK
         run: chmod +x gradlew && ./gradlew :app:assembleRelease
       - uses: actions/upload-artifact@v4

@@ -21,7 +21,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "arkikeskus-launcher"
+rootProject.name = "movauncher-launcher"
 
 include(":app")
 include(":core:model")

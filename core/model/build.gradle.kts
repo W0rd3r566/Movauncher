@@ -1,9 +1,9 @@
 plugins {
-    id("arkikeskus.android.library")
+    id("movauncher.android.library")
 }
 
 android {
-    namespace = "org.arkikeskus.launcher.model"
+    namespace = "org.w0rd3r.movauncher.model"
 }
 
 dependencies {

@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "org.arkikeskus.launcher.buildlogic"
+group = "org.w0rd3r.movauncher.buildlogic"
 
 java {
     toolchain {
@@ -17,23 +17,23 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "arkikeskus.android.application"
+            id = "movauncher.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "arkikeskus.android.library"
+            id = "movauncher.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = "arkikeskus.android.compose"
+            id = "movauncher.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("androidHilt") {
-            id = "arkikeskus.android.hilt"
+            id = "movauncher.android.hilt"
             implementationClass = "AndroidHiltConventionPlugin"
         }
         register("androidFeature") {
-            id = "arkikeskus.android.feature"
+            id = "movauncher.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
     }

@@ -9,9 +9,9 @@ import org.gradle.kotlin.dsl.dependencies
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         with(pluginManager) {
-            apply("arkikeskus.android.library")
-            apply("arkikeskus.android.compose")
-            apply("arkikeskus.android.hilt")
+            apply("movauncher.android.library")
+            apply("movauncher.android.compose")
+            apply("movauncher.android.hilt")
         }
         dependencies {
             add("implementation", libs.findLibrary("androidx-hilt-navigation-compose").get())

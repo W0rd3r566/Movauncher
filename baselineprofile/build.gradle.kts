@@ -8,7 +8,7 @@ plugins {
  * nonMinifiedRelease build of :app from its own process; it is never part of the release APK.
  */
 android {
-    namespace = "org.arkikeskus.launcher.baselineprofile"
+    namespace = "org.w0rd3r.movauncher.baselineprofile"
     compileSdk = 37
 
     compileOptions {

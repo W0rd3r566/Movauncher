@@ -1,10 +1,10 @@
 plugins {
-    id("arkikeskus.android.library")
-    id("arkikeskus.android.compose")
+    id("movauncher.android.library")
+    id("movauncher.android.compose")
 }
 
 android {
-    namespace = "org.arkikeskus.launcher.ui"
+    namespace = "org.w0rd3r.movauncher.ui"
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

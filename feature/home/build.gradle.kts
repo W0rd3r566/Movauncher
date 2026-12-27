@@ -1,9 +1,9 @@
 plugins {
-    id("arkikeskus.android.feature")
+    id("movauncher.android.feature")
 }
 
 android {
-    namespace = "org.arkikeskus.launcher.feature.home"
+    namespace = "org.w0rd3r.movauncher.feature.home"
     testOptions.unitTests.isIncludeAndroidResources = true
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

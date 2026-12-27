@@ -1,9 +1,9 @@
 plugins {
-    id("arkikeskus.android.feature")
+    id("movauncher.android.feature")
 }
 
 android {
-    namespace = "org.arkikeskus.launcher.feature.appdrawer"
+    namespace = "org.w0rd3r.movauncher.feature.appdrawer"
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

@@ -2,9 +2,9 @@ import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
-    id("arkikeskus.android.application")
-    id("arkikeskus.android.compose")
-    id("arkikeskus.android.hilt")
+    id("movauncher.android.application")
+    id("movauncher.android.compose")
+    id("movauncher.android.hilt")
     alias(libs.plugins.baselineprofile)
 }
 
@@ -16,12 +16,12 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "org.arkikeskus.launcher"
+    namespace = "org.w0rd3r.movauncher"
     testOptions.unitTests.isIncludeAndroidResources = true
 
     defaultConfig {
         manifestPlaceholders["appLabel"] = "@string/app_name"
-        applicationId = "org.arkikeskus.launcher"
+        applicationId = "org.w0rd3r.movauncher"
         versionCode = 80
         versionName = "1.4.0"
     }
@@ -57,7 +57,7 @@ android {
             applicationIdSuffix = ".debug"
             // Installed beside the release build on the test phones: a distinct app-list label keeps
             // its own (separate) home screen from being taken for the release one.
-            manifestPlaceholders["appLabel"] = "ARK-Launcher debug"
+            manifestPlaceholders["appLabel"] = "Movauncher debug"
         }
         release {
             isMinifyEnabled = true
@@ -85,7 +85,7 @@ androidComponents {
         for (name in listOf("nonMinifiedRelease", "benchmarkRelease")) {
             extension.buildTypes.findByName(name)?.apply {
                 applicationIdSuffix = ".bench"
-                manifestPlaceholders["appLabel"] = "ARK-Launcher bench"
+                manifestPlaceholders["appLabel"] = "Movauncher bench"
             }
         }
     }

@@ -3,19 +3,19 @@
 # Binary files are never touched: sed runs only on files git reports as text.
 set -euo pipefail
 
-# 1. Move package directories: .../org/arkikeskus/launcher -> .../org/w0rd3r/movauncher
-find . -path ./.git -prune -o -type d -path '*/org/arkikeskus/launcher' -print | while read -r d; do
-  base="${d%/org/arkikeskus/launcher}"
+# 1. Move package directories: .../org/movauncher/launcher -> .../org/w0rd3r/movauncher
+find . -path ./.git -prune -o -type d -path '*/org/movauncher/launcher' -print | while read -r d; do
+  base="${d%/org/movauncher/launcher}"
   mkdir -p "$base/org/w0rd3r"
   git mv "$d" "$base/org/w0rd3r/movauncher"
-  rmdir -p "$base/org/arkikeskus" 2>/dev/null || true
+  rmdir -p "$base/org/movauncher" 2>/dev/null || true
 done
 
 # 2. Text replacements in tracked text files, licence files excluded
-git ls-files -z | xargs -0 grep -lI -e arkikeskus -e 'ARK-Launcher' -- 2>/dev/null \
+git ls-files -z | xargs -0 grep -lI -e movauncher -e 'ARK-Launcher' -- 2>/dev/null \
   | grep -vE '(^|/)(LICENSE|NOTICE)$' | while read -r f; do
-  sed -i -e 's/org\.arkikeskus\.launcher/org.w0rd3r.movauncher/g' \
-         -e 's/arkikeskus/movauncher/g' "$f"
+  sed -i -e 's/org\.movauncher\.launcher/org.w0rd3r.movauncher/g' \
+         -e 's/movauncher/movauncher/g' "$f"
 done
 
 # 3. Visible app name only, repository links stay as they are

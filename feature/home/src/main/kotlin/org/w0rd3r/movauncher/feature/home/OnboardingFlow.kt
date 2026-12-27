@@ -10,7 +10,15 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.animation.core.animateDpAsState
@@ -47,7 +55,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -123,7 +130,12 @@ fun OnboardingFlow(
                     Text(stringResource(R.string.onboarding_skip), color = Color.White.copy(alpha = 0.8f))
                 }
             }
-            Crossfade(
+            AnimatedContent(
+                transitionSpec = {
+                    val dir = if (targetState > initialState) 1 else -1
+                    (slideInHorizontally(spring(.84f, 390f)) { it * dir / 3 } + fadeIn()) togetherWith
+                        (slideOutHorizontally { -it * dir / 4 } + fadeOut(tween(160)))
+                },
                 targetState = page,
                 label = "onboarding-page",
                 modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -220,9 +232,16 @@ private fun WelcomePage() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val reveal = remember { androidx.compose.animation.core.Animatable(0f) }
+        LaunchedEffect(Unit) { reveal.animateTo(1f, spring(.62f, 230f)) }
         androidx.compose.foundation.Image(
             painterResource(org.w0rd3r.movauncher.ui.R.drawable.mova_mark),
-            contentDescription = null, modifier = Modifier.size(136.dp),
+            contentDescription = null, modifier = Modifier.size(136.dp).graphicsLayer {
+                scaleX = .5f + .5f * reveal.value
+                scaleY = scaleX
+                rotationZ = -12f * (1f - reveal.value)
+                alpha = reveal.value.coerceIn(0f, 1f)
+            },
         )
         Text(
             text = stringResource(R.string.onboarding_title),
@@ -272,6 +291,8 @@ private fun GesturesPage() {
             color = Color.White,
         )
         Spacer(Modifier.height(24.dp))
+        GestureDemo()
+        Spacer(Modifier.height(16.dp))
         GestureRow(rotate = -90f, text = stringResource(R.string.onboarding_gesture_up))
         Spacer(Modifier.height(18.dp))
         GestureRow(rotate = 90f, text = stringResource(R.string.onboarding_gesture_down))

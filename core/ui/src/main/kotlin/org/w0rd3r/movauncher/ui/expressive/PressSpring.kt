@@ -27,6 +27,7 @@ private val PressSpec = spring<Float>(dampingRatio = 0.6f, stiffness = 800f)
 /** Whether the phone's animations are on: the system's animator duration scale is not 0. Read once per screen. */
 @Composable
 fun systemAnimationsOn(): Boolean {
+    if (org.w0rd3r.movauncher.ui.LocalMovaStyle.current.motion == 0) return false
     val context = LocalContext.current
     return remember(context) {
         runCatching {

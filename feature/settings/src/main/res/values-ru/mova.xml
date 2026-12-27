@@ -1,0 +1,25 @@
+<resources>
+    <string name="mova_credit">Movauncher от W0rd3r566 · Основан на ARK-Launcher</string>
+    <string-array name="mova_modes"><item>Лёгкий</item><item>Расширенный</item></string-array>
+    <string name="mova_json">Стиль с ИИ · JSON</string>
+    <string name="mova_style">Анимации, цвета и форма</string>
+    <string-array name="mova_scenes"><item>Система</item><item>Светлая</item><item>Тёмная</item><item>День 7–19</item></string-array>
+    <string-array name="mova_motion"><item>Без движения</item><item>Плавно</item><item>Пружина</item><item>Быстро</item></string-array>
+    <string name="mova_day">Режим темы</string>
+    <string name="mova_speed">Анимации</string>
+    <string name="mova_tint">Насыщенность · %1$d%%</string>
+    <string name="mova_corners">Скругление дока · %1$d dp</string>
+    <string name="mova_oled">Чёрный фон в тёмной теме</string>
+    <string name="mova_touch">Вибрация при выборе стиля</string>
+    <string name="mova_steps">Скопируй промпт в чат с ИИ и опиши свой стиль. Вставь ответ сюда и проверь изменения. В промпте только оформление. Настройки анимаций, насыщенности и формы дока общие для всех профилей.</string>
+    <string name="mova_copy">Скопировать промпт</string>
+    <string name="mova_copied">Промпт скопирован</string>
+    <string name="mova_same">Этот стиль уже выбран</string>
+    <string name="mova_saved">Стиль сохранён</string>
+    <string name="mova_check">Проверить</string>
+    <string name="mova_apply">Применить изменения</string>
+    <string name="mova_error">Проверь JSON, версию 1, имена полей и диапазоны. Лимит 8192 символа.</string>
+    <string name="mova_load">Из файла</string>
+    <string name="mova_save">Сохранить JSON</string>
+    <string name="mova_undo">Вернуть прошлый стиль</string>
+</resources>

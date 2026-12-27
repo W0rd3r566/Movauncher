@@ -264,6 +264,11 @@ internal fun SettingsContent(
         Surface(modifier = modifier.fillMaxSize(), color = palette.bg) {
             val screen = subScreen ?: SettingsCategory.fromKey(pageKey)?.key ?: SCREEN_MAIN
             val animate = systemAnimationsOn()
+            val move = when (org.w0rd3r.movauncher.ui.LocalMovaStyle.current.motion) {
+                2 -> spring<IntOffset>(dampingRatio = .66f, stiffness = 330f)
+                3 -> spring<IntOffset>(dampingRatio = .9f, stiffness = 1050f)
+                else -> PageSlideSpec
+            }
             val slide = with(LocalDensity.current) { PAGE_SLIDE.roundToPx() }
             AnimatedContent(
                 targetState = screen,
@@ -273,7 +278,7 @@ internal fun SettingsContent(
                     } else {
                         // A page that opens comes in from the end, one that is returned to from the start.
                         val from = if (screenDepth(targetState) > screenDepth(initialState)) slide else -slide
-                        (slideInHorizontally(PageSlideSpec) { from } + fadeIn(PageFadeSpec)) togetherWith fadeOut(tween(100))
+                        (slideInHorizontally(move) { from } + fadeIn(PageFadeSpec)) togetherWith fadeOut(tween(100))
                     }
                 },
                 label = "settings screen",
@@ -299,6 +304,7 @@ internal fun SettingsContent(
                 } else key(pagesOf) {
                 when (shown) {
                     SCREEN_MAIN -> SettingsMainPage(
+                        settings = s, actions = actions,
                         onOpen = { pageKey = it.key },
                         baseColour = s.baseColour,
                         editingProfile = editingProfile,

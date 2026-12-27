@@ -71,6 +71,8 @@ internal fun SettingsMainPage(
     baseColour: String = LauncherSettings.BASE_COLOUR_DEFAULT,
     /** The name of the home profile these settings are of, while there are two or more; null with one. */
     editingProfile: String? = null,
+    settings: LauncherSettings? = null,
+    actions: SettingsActions? = null,
 ) {
     val p = LocalExpressivePalette.current
     val context = LocalContext.current
@@ -113,10 +115,17 @@ internal fun SettingsMainPage(
             // Searching: the rows found take the place of everything below the field.
             SettingsSearchResults(hits = hits, onOpen = onOpenHit)
         } else {
+            val prefs = remember(context) { context.getSharedPreferences("mova_modes", 0) }
+            var simple by remember(prefs) { mutableStateOf(prefs.getBoolean("simple", false)) }
+            if (settings != null && actions != null) ModeBar(settings, actions, simple) {
+                simple = it
+                prefs.edit().putBoolean("simple", it).apply()
+            }
             SettingRow("T2") { DefaultLauncherRow() }
             Spacer(Modifier.height(6.dp))
 
             SettingsCategory.entries.forEach { category ->
+                if (simple && category !in simpleCategories) return@forEach
                 // Appearance says which colour is chosen; the other rows say what their page holds.
                 if (category == SettingsCategory.PROFILES || category == SettingsCategory.GESTURES ||
                     category == SettingsCategory.PERMISSIONS) Spacer(Modifier.height(12.dp))

@@ -1,0 +1,25 @@
+<resources>
+    <string name="mova_credit">Movauncher by W0rd3r566 · Based on ARK-Launcher</string>
+    <string-array name="mova_modes"><item>Simple</item><item>Advanced</item></string-array>
+    <string name="mova_json">AI themes · JSON</string>
+    <string name="mova_style">Motion, colours and corners</string>
+    <string-array name="mova_scenes"><item>System</item><item>Light</item><item>Dark</item><item>7–19 light</item></string-array>
+    <string-array name="mova_motion"><item>Off</item><item>Smooth</item><item>Spring</item><item>Fast</item></string-array>
+    <string name="mova_day">Theme</string>
+    <string name="mova_speed">Motion</string>
+    <string name="mova_tint">Colour intensity · %1$d%%</string>
+    <string name="mova_corners">Dock radius · %1$d dp</string>
+    <string name="mova_oled">Pure black at night</string>
+    <string name="mova_touch">Vibration on style selection</string>
+    <string name="mova_steps">Copy the prompt into an AI chat and describe your style. Paste its reply here. Only visual settings are included. Motion and colour controls apply across profiles.</string>
+    <string name="mova_copy">Copy prompt</string>
+    <string name="mova_copied">Prompt copied</string>
+    <string name="mova_same">Already in use</string>
+    <string name="mova_saved">Style saved</string>
+    <string name="mova_check">Preview</string>
+    <string name="mova_apply">Apply changes</string>
+    <string name="mova_error">Check JSON version 1, names and ranges. Limit 8192 characters.</string>
+    <string name="mova_load">Open file</string>
+    <string name="mova_save">Export JSON</string>
+    <string name="mova_undo">Preview previous style</string>
+</resources>

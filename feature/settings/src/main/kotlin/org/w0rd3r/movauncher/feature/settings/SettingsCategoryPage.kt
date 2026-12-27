@@ -115,6 +115,7 @@ internal fun SettingsCategoryPage(
                     UpdatesRow()
                     PageHeading(stringResource(R.string.settings_feedback))
                     FeedbackRows(onOpen = { openLink(context, it) })
+                    Text(stringResource(R.string.mova_credit), modifier = Modifier.padding(16.dp), color = LocalExpressivePalette.current.dim)
                     VersionLine()
                 }
             }

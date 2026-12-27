@@ -134,12 +134,12 @@ private fun StudioEditor(s: LauncherSettings, onDismiss: () -> Unit, onApply: (S
 }
 
 @Composable
-private fun StudioLabel(label: String) {
+internal fun StudioLabel(label: String) {
     Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 }
 
 @Composable
-private fun StudioChoice(name: String, selected: Boolean, choose: () -> Unit, modifier: Modifier = Modifier) {
+internal fun StudioChoice(name: String, selected: Boolean, choose: () -> Unit, modifier: Modifier = Modifier) {
     val p = currentBasePalette()
     val edge by animateDpAsState(if (selected) 28.dp else 14.dp, spring(), label = "choice")
     Row(modifier.clip(RoundedCornerShape(edge)).background(if (selected) p.fill else p.card)
@@ -163,7 +163,7 @@ private fun StudioSlider(label: String, value: Float, range: ClosedFloatingPoint
 }
 
 @Composable
-private fun HomePreview(look: StudioLook, s: LauncherSettings) {
+internal fun HomePreview(look: StudioLook, s: LauncherSettings) {
     val dark = currentBasePalette().dark
     val palette = org.w0rd3r.movauncher.ui.movaPalette(androidx.compose.ui.platform.LocalContext.current,
         paletteSeed(look.colour, s.chameleonLastArgb), dark, look.colour == LauncherSettings.BASE_COLOUR_CHAMELEON,

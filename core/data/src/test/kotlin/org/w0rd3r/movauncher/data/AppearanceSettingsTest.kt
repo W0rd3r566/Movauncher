@@ -12,6 +12,12 @@ import org.junit.Test
  * nothing by itself), keeps to its slider's range, and travels in the backup with its own type.
  */
 class AppearanceSettingsTest {
+    @Test fun recipeDoesNotReplaceLayout() = runTest {
+        val repo = newRepository()
+        val s = repo.settings.first()
+        repo.applyAppearance(s.copy(homeRows = 9, drawerColumns = 6, showHomeLabels = false, dockBackgroundOpacity = .12f))
+        assertThat(repo.settings.first()).isEqualTo(s.copy(drawerColumns = 6, showHomeLabels = false, dockBackgroundOpacity = .12f))
+    }
     @Test fun studioPresetsRoundTripWithoutMovingApps() = runTest {
         val repo = newRepository()
         val initial = repo.settings.first()

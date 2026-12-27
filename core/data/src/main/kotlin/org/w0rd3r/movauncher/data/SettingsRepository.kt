@@ -696,6 +696,29 @@ class SettingsRepository @Inject constructor(
     suspend fun setFontFamily(font: String) = edit { it[Keys.FONT_FAMILY] = font }
 
     /** One DataStore transaction so observers never see a half-applied style. */
+    suspend fun applyAppearance(s: LauncherSettings) {
+        require(s.baseColour in LauncherSettings.BASE_COLOURS && s.fontFamily in LauncherSettings.FONTS)
+        require(s.iconScale in MIN_ICON_SCALE..MAX_ICON_SCALE && s.drawerIconScale in MIN_ICON_SCALE..MAX_ICON_SCALE)
+        require(s.drawerColumns in MIN_COLUMNS..MAX_COLUMNS)
+        require(s.dockBackgroundOpacity in 0f..1f && s.drawerBackgroundOpacity in 0f..1f)
+        edit {
+            it[Keys.BASE_COLOUR] = s.baseColour
+            it[Keys.FONT_FAMILY] = s.fontFamily
+            it[Keys.ICON_SHAPE] = s.iconShape.id
+            it[Keys.ICON_SCALE] = s.iconScale
+            it[Keys.SHOW_HOME_LABELS] = s.showHomeLabels
+            it[Keys.SHOW_DOCK_LABELS] = s.showDockLabels
+            it[Keys.DOCK_OPACITY] = s.dockBackgroundOpacity
+            it[Keys.DRAWER_COLUMNS] = s.drawerColumns
+            it[Keys.SHOW_DRAWER_LABELS] = s.showDrawerLabels
+            it[Keys.DRAWER_OPACITY] = s.drawerBackgroundOpacity
+            it[Keys.DRAWER_ICON_SCALE] = s.drawerIconScale
+            it[Keys.BLUR_BEHIND_DRAWER] = s.blurBehindDrawer
+            it[Keys.USE_THEMED_ICONS] = s.useThemedIcons
+            it[Keys.SHOW_PAGE_INDICATOR] = s.showPageIndicator
+        }
+    }
+
     suspend fun applyStudioLook(look: StudioLook) {
         require(look.colour in LauncherSettings.BASE_COLOURS)
         require(look.scale in MIN_ICON_SCALE..MAX_ICON_SCALE && look.dock in 0f..1f)

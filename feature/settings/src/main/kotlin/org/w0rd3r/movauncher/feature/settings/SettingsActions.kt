@@ -41,6 +41,7 @@ internal interface SettingsActions {
     fun setDrawerLabelColor(argb: Int?)
     fun setDrawerPictureDim(value: Float)
     fun setFontFamily(font: String)
+    fun applyAppearance(s: org.w0rd3r.movauncher.model.LauncherSettings, afterWrite: () -> Unit)
     fun applyStudioLook(look: StudioLook)
     fun setBaseColour(colour: String)
     fun setThemeAllIcons(value: Boolean)

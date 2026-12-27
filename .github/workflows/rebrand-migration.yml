@@ -1,0 +1,23 @@
+name: Rebrand migration (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run the migration script from a copy outside the repository
+        run: |
+          cp scripts/rebrand.sh /tmp/rebrand.sh
+          bash /tmp/rebrand.sh
+      - name: Commit and push to m3-expressive with GITHUB_TOKEN
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: rebrand to Movauncher (org.w0rd3r.movauncher)" || echo "nothing to commit"
+          git push origin HEAD:m3-expressive

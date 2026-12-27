@@ -165,12 +165,15 @@ private fun StudioSlider(label: String, value: Float, range: ClosedFloatingPoint
 @Composable
 private fun HomePreview(look: StudioLook, s: LauncherSettings) {
     val dark = currentBasePalette().dark
-    val palette = remember(look.colour, s.chameleonLastArgb, dark) { basePalette(paletteSeed(look.colour, s.chameleonLastArgb), dark) }
+    val palette = org.w0rd3r.movauncher.ui.movaPalette(androidx.compose.ui.platform.LocalContext.current,
+        paletteSeed(look.colour, s.chameleonLastArgb), dark, look.colour == LauncherSettings.BASE_COLOUR_CHAMELEON,
+        org.w0rd3r.movauncher.ui.LocalMovaStyle.current)
     val backdrop by animateColorAsState(palette.container, label = "wallpaper")
     val iconSize by animateDpAsState((32 * look.scale).dp, label = "icons")
+    val radius = org.w0rd3r.movauncher.ui.LocalMovaStyle.current.radius
     val description = stringResource(R.string.studio_preview)
     val symbols = listOf(LauncherIcons.Call, LauncherIcons.Message, LauncherIcons.Search, LauncherIcons.Apps)
-    Column(Modifier.fillMaxWidth().background(backdrop, RoundedCornerShape(32.dp))
+    Column(Modifier.fillMaxWidth().background(backdrop, RoundedCornerShape(radius.dp))
         .semantics { contentDescription = description }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         repeat(if (s.dockEnabled) 2 else 1) { row ->
             val count = (if (row == 0) s.homeColumns else s.dockColumns).coerceIn(2, 10)

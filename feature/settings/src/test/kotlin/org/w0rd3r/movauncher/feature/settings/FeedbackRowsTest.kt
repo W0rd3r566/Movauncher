@@ -14,11 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/**
- * Settings ▸ Feedback lists every channel the README does: GitHub Issues, the Telegram channel (the
- * release announcements, in place of the group since 1.0.3) and,
- * since 1.0.2, the r/ArkLauncher community (owner decision 2026-11-05). Each row opens its own page.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class, qualifiers = "en")
 class FeedbackRowsTest {
@@ -37,21 +32,21 @@ class FeedbackRowsTest {
         show()
 
         compose.onNodeWithText(res.getString(R.string.settings_feedback_discussions)).assertIsDisplayed()
-        compose.onNodeWithText(res.getString(R.string.settings_feedback_telegram)).assertIsDisplayed()
-        compose.onNodeWithText(res.getString(R.string.settings_feedback_reddit)).assertIsDisplayed()
-        compose.onNodeWithText(res.getString(R.string.settings_feedback_reddit_desc)).assertIsDisplayed()
+        compose.onNodeWithText(res.getString(R.string.settings_feedback_releases)).assertIsDisplayed()
+        compose.onNodeWithText(res.getString(R.string.settings_feedback_source)).assertIsDisplayed()
+        compose.onNodeWithText(res.getString(R.string.settings_feedback_source_desc)).assertIsDisplayed()
     }
 
     @Test fun eachRowOpensItsOwnPage() {
         show()
 
         compose.onNodeWithText(res.getString(R.string.settings_feedback_discussions)).performClick()
-        compose.onNodeWithText(res.getString(R.string.settings_feedback_telegram)).performClick()
-        compose.onNodeWithText(res.getString(R.string.settings_feedback_reddit)).performClick()
+        compose.onNodeWithText(res.getString(R.string.settings_feedback_releases)).performClick()
+        compose.onNodeWithText(res.getString(R.string.settings_feedback_source)).performClick()
 
-        assertThat(opened).containsExactly(DISCUSSIONS_URL, TELEGRAM_URL, REDDIT_URL).inOrder()
+        assertThat(opened).containsExactly(DISCUSSIONS_URL, CHANGELOG_URL, REPO_URL).inOrder()
         assertThat(DISCUSSIONS_URL).isEqualTo("https://github.com/W0rd3r566/Movauncher/issues")
-        assertThat(TELEGRAM_URL).isEqualTo("https://t.me/ARKLauncherUpdates")
-        assertThat(REDDIT_URL).isEqualTo("https://www.reddit.com/r/ArkLauncher/")
+        assertThat(CHANGELOG_URL).isEqualTo("https://github.com/W0rd3r566/Movauncher/releases")
+        assertThat(REPO_URL).isEqualTo("https://github.com/W0rd3r566/Movauncher")
     }
 }

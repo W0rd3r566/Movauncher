@@ -8,6 +8,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.material3.LocalTextStyle
 
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private val MovaSans by lazy {
+    FontFamily(*listOf(400, 500, 600, 700).map { w ->
+        Font(R.font.google_sans, weight = androidx.compose.ui.text.font.FontWeight(w),
+            variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
+                androidx.compose.ui.text.font.FontVariation.weight(w)))
+    }.toTypedArray())
+}
+
 /** Android's condensed sans, by its system family name (every Android ships it). */
 private val CondensedFontFamily = FontFamily(Font(DeviceFontFamilyName("sans-serif-condensed")))
 
@@ -16,9 +25,10 @@ private val CasualFontFamily = FontFamily(Font(DeviceFontFamilyName("casual")))
 
 /**
  * The font family for a [LauncherSettings.fontFamily] key: the device families Android ships, so
- * nothing is bundled and the APK stays the size it is; an unknown key is the default sans.
+ * Google Sans is bundled for offline use. Unknown keys use Android’s fallback.
  */
 fun launcherFontFamily(key: String): FontFamily = when (key) {
+    LauncherSettings.FONT_DEFAULT -> MovaSans
     LauncherSettings.FONT_CONDENSED -> CondensedFontFamily
     LauncherSettings.FONT_SERIF -> FontFamily.Serif
     LauncherSettings.FONT_MONOSPACE -> FontFamily.Monospace

@@ -7,28 +7,28 @@ import org.w0rd3r.movauncher.model.LauncherSettings
 import org.junit.Test
 
 /**
- * The base colour the whole launcher is coloured from: orange until the user chooses, one of eleven
+ * The base colour the whole launcher is coloured from: wallpaper until the user chooses, one of eleven
  * known values, part of the backup. The colour the Chameleon last took from the wallpaper is this
  * phone's own and stays out of it.
  */
 class BaseColourSettingsTest {
     private fun newRepository() = SettingsRepository(InMemoryDataStore())
 
-    @Test fun `the base colour is orange until chosen and an unknown value reads as orange`() = runTest {
+    @Test fun `the base colour is wallpaper until chosen and an unknown value reads as wallpaper`() = runTest {
         val repo = newRepository()
-        assertThat(repo.settings.first().baseColour).isEqualTo(LauncherSettings.BASE_COLOUR_ORANGE)
+        assertThat(repo.settings.first().baseColour).isEqualTo(LauncherSettings.BASE_COLOUR_CHAMELEON)
         repo.setBaseColour(LauncherSettings.BASE_COLOUR_CHAMELEON)
         assertThat(repo.settings.first().baseColour).isEqualTo(LauncherSettings.BASE_COLOUR_CHAMELEON)
         repo.setBaseColour("ultraviolet")
-        assertThat(repo.settings.first().baseColour).isEqualTo(LauncherSettings.BASE_COLOUR_ORANGE)
+        assertThat(repo.settings.first().baseColour).isEqualTo(LauncherSettings.BASE_COLOUR_CHAMELEON)
     }
 
-    @Test fun `there are eleven base colours and orange is the first and the default`() {
+    @Test fun `there are eleven base colours and the default follows the wallpaper`() {
         assertThat(LauncherSettings.BASE_COLOURS).containsExactly(
             "orange", "blue", "green", "violet", "rose", "teal", "yellow", "red", "black", "classic", "chameleon",
         ).inOrder()
-        assertThat(LauncherSettings.BASE_COLOUR_DEFAULT).isEqualTo("orange")
-        assertThat(LauncherSettings().baseColour).isEqualTo("orange")
+        assertThat(LauncherSettings.BASE_COLOUR_DEFAULT).isEqualTo("chameleon")
+        assertThat(LauncherSettings().baseColour).isEqualTo("chameleon")
     }
 
     /** Issue #28: the Classic choice is stored and read back as any other. */
@@ -52,14 +52,14 @@ class BaseColourSettingsTest {
         val phone = newRepository()
         phone.setBaseColour(LauncherSettings.BASE_COLOUR_TEAL)
         phone.importRaw(mapOf("font_family" to LauncherSettings.FONT_SERIF))
-        assertThat(phone.settings.first().baseColour).isEqualTo("orange")
+        assertThat(phone.settings.first().baseColour).isEqualTo("chameleon")
     }
 
-    @Test fun `a backup with a base colour of the wrong type or an unknown one reads as orange`() = runTest {
+    @Test fun `a backup with a base colour of the wrong type or an unknown one reads as wallpaper`() = runTest {
         val wrongType = newRepository().also { it.importRaw(mapOf("base_colour" to 7)) }
-        assertThat(wrongType.settings.first().baseColour).isEqualTo("orange")
+        assertThat(wrongType.settings.first().baseColour).isEqualTo("chameleon")
         val unknown = newRepository().also { it.importRaw(mapOf("base_colour" to "infrared")) }
-        assertThat(unknown.settings.first().baseColour).isEqualTo("orange")
+        assertThat(unknown.settings.first().baseColour).isEqualTo("chameleon")
     }
 
     @Test fun `the chameleon's last colour is kept and cleared`() = runTest {

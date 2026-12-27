@@ -2,6 +2,11 @@ package org.w0rd3r.movauncher.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -60,7 +65,7 @@ class ThemeViewModel @Inject constructor(private val settingsRepository: Setting
 fun LauncherAppTheme(content: @Composable () -> Unit) {
     val viewModel = hiltViewModel<ThemeViewModel>()
     val choice by viewModel.theme.collectAsStateWithLifecycle()
-    LauncherAppTheme(choice, onChameleonColour = viewModel::rememberChameleon, content = content)
+    LauncherAppTheme(choice, onChameleonColour = viewModel::rememberChameleon, style = rememberMovaStyle(), content = content)
 }
 
 /**
@@ -72,6 +77,7 @@ fun LauncherAppTheme(content: @Composable () -> Unit) {
 internal fun LauncherAppTheme(
     choice: ThemeChoice?,
     onChameleonColour: (Int?) -> Unit,
+    style: MovaStyle? = null,
     wallpaperArgb: @Composable (initial: Int?) -> Int? = { rememberWallpaperArgb(it) },
     content: @Composable () -> Unit,
 ) {
@@ -83,9 +89,24 @@ internal fun LauncherAppTheme(
             if (wallpaper != choice.chameleonLastArgb) onChameleonColour(wallpaper)
         }
     }
-    val dark = isSystemInDarkTheme()
-    val palette = remember(choice.baseColour, wallpaper, dark) {
-        basePalette(paletteSeed(choice.baseColour, wallpaper), dark)
+    val config = LocalConfiguration.current
+    val context = LocalContext.current
+    val dark = when (style?.scene) {
+        1 -> false
+        2 -> true
+        3 -> produceState(initialValue = evening(), key1 = config) {
+            while (true) { value = evening(); delay(60_000L) }
+        }.value
+        else -> isSystemInDarkTheme()
     }
-    LauncherTheme(palette = palette, fontFamily = launcherFontFamily(choice.fontFamily), content = content)
+    val palette = remember(choice.baseColour, wallpaper, dark, style, config) {
+        val seed = paletteSeed(choice.baseColour, wallpaper)
+        if (style == null) basePalette(seed, dark)
+        else movaPalette(context, seed, dark, chameleon, style)
+    }
+    CompositionLocalProvider(LocalMovaStyle provides (style ?: MovaStyle())) {
+        LauncherTheme(palette = palette, fontFamily = launcherFontFamily(choice.fontFamily), content = content)
+    }
 }
+
+private fun evening() = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) !in 7..18

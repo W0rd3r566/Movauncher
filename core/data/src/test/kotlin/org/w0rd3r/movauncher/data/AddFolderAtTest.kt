@@ -96,6 +96,12 @@ class AddFolderAtTest {
         assertThat(childrenOf(id!!)).containsExactly("com.mail", "com.maps").inOrder()
     }
 
+    @Test fun noFolderForOneUniqueMember() = runTest {
+        assertThat(add(listOf(mail, mail), 0, 0)).isNull()
+        assertThat(add(listOf(mail), 0, 0)).isNull()
+        assertThat(dao.getContainer(HOME)).isEmpty()
+    }
+
     @Test
     fun aFolderWithNoAppsIsNotMade() = runTest {
         assertThat(add(emptyList(), cellX = 0, cellY = 0)).isNull()

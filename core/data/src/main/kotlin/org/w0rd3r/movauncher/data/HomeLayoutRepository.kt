@@ -237,7 +237,7 @@ class HomeLayoutRepository @Inject constructor(
     ): Long? =
         tx {
             val members = apps.distinctBy { Triple(it.packageName, it.className, it.userSerial) }
-            if (members.isEmpty()) return@tx null
+            if (members.size < 2) return@tx null
             val items = dao.getContainer(HOME)
             val (p, x, y) = if (isShownPage(page) && rectFitsForRow(items, NO_ROW, page, cellX, cellY, 1, 1, columns, rows)) {
                 Triple(page, cellX, cellY)

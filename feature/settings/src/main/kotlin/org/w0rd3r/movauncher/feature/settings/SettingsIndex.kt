@@ -307,13 +307,13 @@ internal object SettingsIndex {
         SettingsCategory.ABOUT.let { c ->
             row("U1", c, R.string.settings_updates_check, R.string.settings_updates_check_desc)
             row("FB1", c, R.string.settings_feedback_discussions, R.string.settings_feedback_discussions_desc)
-            row("FB2", c, R.string.settings_feedback_telegram, R.string.settings_feedback_telegram_desc)
-            row("FB3", c, R.string.settings_feedback_reddit, R.string.settings_feedback_reddit_desc)
+            row("FB2", c, R.string.settings_feedback_releases, R.string.settings_feedback_releases_desc)
+            row("FB3", c, R.string.settings_feedback_source, R.string.settings_feedback_source_desc)
         }
         row(
             "E1", null, R.string.settings_support_title, R.string.settings_support_text,
             keywords = listOf(
-                R.string.settings_support_github, R.string.settings_support_coffee, R.string.settings_support_paypal,
+                R.string.settings_support_github, R.string.settings_support_history, R.string.settings_support_report,
             ),
         )
     }

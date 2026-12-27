@@ -5,15 +5,9 @@ import androidx.compose.ui.res.stringResource
 import org.w0rd3r.movauncher.ui.expressive.ExpressiveActionRow
 
 internal const val DISCUSSIONS_URL = "https://github.com/W0rd3r566/Movauncher/issues"
-internal const val TELEGRAM_URL = "https://t.me/ARKLauncherUpdates"
-internal const val REDDIT_URL = "https://www.reddit.com/r/ArkLauncher/"
+internal const val CHANGELOG_URL = "https://github.com/W0rd3r566/Movauncher/releases"
+internal const val REPO_URL = "https://github.com/W0rd3r566/Movauncher"
 
-/**
- * The rows of Settings ▸ Feedback: every channel the README lists, each handing [onOpen] its page to
- * open in the browser. GitHub Discussions, the Telegram channel (release news, in place of the group
- * since 1.0.3) and, since 1.0.2, the r/ArkLauncher
- * community (owner decision 2026-11-05).
- */
 @Composable
 internal fun FeedbackRows(onOpen: (String) -> Unit) {
     SettingRow("FB1") {
@@ -25,16 +19,16 @@ internal fun FeedbackRows(onOpen: (String) -> Unit) {
     }
     SettingRow("FB2") {
         ExpressiveActionRow(
-            label = stringResource(R.string.settings_feedback_telegram),
-            description = stringResource(R.string.settings_feedback_telegram_desc),
-            trailingIcon = R.drawable.brand_telegram,
-        ) { onOpen(TELEGRAM_URL) }
+            label = stringResource(R.string.settings_feedback_releases),
+            description = stringResource(R.string.settings_feedback_releases_desc),
+            trailingIcon = R.drawable.brand_github,
+        ) { onOpen(CHANGELOG_URL) }
     }
     SettingRow("FB3") {
         ExpressiveActionRow(
-            label = stringResource(R.string.settings_feedback_reddit),
-            description = stringResource(R.string.settings_feedback_reddit_desc),
-            trailingIcon = R.drawable.brand_reddit,
-        ) { onOpen(REDDIT_URL) }
+            label = stringResource(R.string.settings_feedback_source),
+            description = stringResource(R.string.settings_feedback_source_desc),
+            trailingIcon = R.drawable.brand_github,
+        ) { onOpen(REPO_URL) }
     }
 }

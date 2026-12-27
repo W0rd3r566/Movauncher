@@ -95,8 +95,8 @@ class SettingsSearchTest {
     }
 
     @Test fun anExtraWordFindsTheRowWithoutMarkingItsTitle() {
-        val support = setting("E1", "Support ARK-Launcher", category = null, keywords = listOf("GitHub Sponsors", "PayPal"))
-        val hit = searchSettings("paypal", listOf(support)).single()
+        val support = setting("E1", "Movauncher", category = null, keywords = listOf("GitHub", "Bugs"))
+        val hit = searchSettings("bugs", listOf(support)).single()
         assertThat(hit.setting.id).isEqualTo("E1")
         assertThat(hit.titleMatch).isNull()
     }

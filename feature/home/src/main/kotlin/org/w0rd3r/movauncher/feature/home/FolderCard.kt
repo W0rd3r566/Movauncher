@@ -287,11 +287,13 @@ internal fun FolderCard(
     // does not scroll under the menu while it is.
     var lockedHold by remember { mutableStateOf(false) }
 
-    val animateOpening = remember(folder.id) {
+    val motion = org.w0rd3r.movauncher.ui.LocalMovaStyle.current.motion
+    val animateOpening = motion != 0 && remember(folder.id) {
         android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
     }
     val opening = remember(folder.id) { Animatable(if (animateOpening) 0f else 1f) }
-    LaunchedEffect(opening) { if (animateOpening) opening.animateTo(1f, tween(150)) }
+    LaunchedEffect(opening) { if (animateOpening) opening.animateTo(1f, androidx.compose.animation.core.spring(
+        dampingRatio = if (motion == 2) .59f else .78f, stiffness = if (motion == 3) 960f else 420f)) }
     if (centered) DimSystemBars { 0.5f * dragOutAlpha.value }
 
     BackHandler(onBack = onDismiss)
@@ -326,8 +328,8 @@ internal fun FolderCard(
             modifier = Modifier
                 .width(cardWidth)
                 .graphicsLayer {
-                    alpha = opening.value
-                    scaleX = 0.9f + 0.1f * opening.value
+                    alpha = opening.value.coerceIn(0f,1f)
+                    scaleX = 0.70f + 0.30f * opening.value
                     scaleY = scaleX
                     transformOrigin = TransformOrigin(0.5f, when {
                         centered || anchorBounds == null -> 0.5f

@@ -88,6 +88,14 @@ class DrawerPartitionTest {
     }
 
     /** Issue #22: the idle grid leads with the folders, or, mixed, seats them among the apps by name. */
+    @Test fun singletonRendersAsAnAppWithNoDuplicateGridKey() {
+        for (mixed in listOf(false, true)) {
+            val one = DrawerFolderUi(8, "Folder", listOf(mail, mail))
+            assertThat(drawerEntries(listOf(one), listOf(mail), mixed)).containsExactly(DrawerEntry.App(mail))
+            assertThat(drawerEntries(listOf(one.copy(apps = listOf(mail))), emptyList(), mixed)).containsExactly(DrawerEntry.App(mail))
+        }
+    }
+
     @Test fun entriesLeadWithTheFoldersUnlessMixedAmongTheApps() {
         val tools = DrawerFolderUi(id = 2, name = "Tools", apps = emptyList())
         val games = DrawerFolderUi(id = 3, name = "games", apps = emptyList())

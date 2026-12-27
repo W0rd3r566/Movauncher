@@ -26,7 +26,7 @@ jobs:
         with:
           name: studio-debug
           path: app/build/outputs/apk/debug/*.apk
-      - run: ./gradlew :feature:settings:testDebugUnitTest :core:designsystem:testDebugUnitTest :app:testDebugUnitTest :core:data:testDebugUnitTest --tests "*AppearanceSettingsTest" :feature:home:testDebugUnitTest --tests "*OnboardingButtonColoursTest" :feature:appdrawer:testDebugUnitTest --tests "*DrawerSearch*" --continue
+      - run: ./gradlew :feature:settings:testDebugUnitTest :core:designsystem:testDebugUnitTest :app:testDebugUnitTest :core:data:testDebugUnitTest --tests "*AppearanceSettingsTest" --tests "*BaseColourSettingsTest" --tests "*AddFolderAtTest" --tests "*PlaceAtFolderTest" :core:ui:testDebugUnitTest --tests "*LauncherFontsTest" :feature:home:testDebugUnitTest --tests "*OnboardingButtonColoursTest" :feature:appdrawer:testDebugUnitTest --tests "*DrawerSearch*" --tests "*DrawerPartitionTest" --continue
       - uses: actions/upload-artifact@v4
         if: always()
         with:

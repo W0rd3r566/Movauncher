@@ -287,7 +287,7 @@ class SettingsSearchUiTest {
         val dock = searchableSettings(res, sdkInt = 35).first { it.id == "D1" }
         assertThat(dock.title).isEqualTo(res.getString(R.string.settings_dock_show))
         val support = searchableSettings(res, sdkInt = 35).first { it.id == "E1" }
-        assertThat(support.keywords).contains(res.getString(R.string.settings_support_paypal))
+        assertThat(support.keywords).contains(res.getString(R.string.settings_support_report))
         assertThat(support.description).isEqualTo(res.getString(R.string.settings_support_text))
     }
 }

@@ -616,7 +616,7 @@ class AppDrawerViewModel @Inject constructor(
      * one profile's.
      */
     fun addFolderToHomeAt(folder: DrawerFolderUi, page: Int, cellX: Int, cellY: Int, profile: Long, shownShortcutId: Long? = null) = viewModelScope.launch {
-        val apps = folder.apps
+        val apps = folder.apps.distinctBy { it.key }
         if (apps.isEmpty()) return@launch
         onHomeOf(profile) { s ->
             if (apps.size == 1) {

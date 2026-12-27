@@ -158,7 +158,7 @@ fun Dock(
     // Icon size derived from the slot so 6–7 dock icons fit a narrow screen (fixed 52dp overlapped).
     // The user's icon-size setting scales the nominal size before the slot clamp.
     val nominalIconSize = DOCK_ICON_SIZE * LocalIconScale.current
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(org.w0rd3r.movauncher.ui.LocalMovaStyle.current.radius.dp)
     // Live drop feedback: the bar lights up while an item from another surface hovers it and has
     // somewhere to land (Launcher3's onDragEnter/acceptDrop); the tile a drop would fold into or
     // join lights up on its own. derivedStateOf so we recompose only when these change, not per frame.

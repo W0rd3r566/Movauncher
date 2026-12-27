@@ -17,7 +17,7 @@ class LauncherFontsTest {
     @Test fun everyKeyHasItsOwnFamilyAndUnknownIsTheDefault() {
         val families = LauncherSettings.FONTS.map { launcherFontFamily(it) }
         assertThat(families.toSet()).hasSize(LauncherSettings.FONTS.size)
-        assertThat(launcherFontFamily(LauncherSettings.FONT_DEFAULT)).isEqualTo(FontFamily.Default)
+        assertThat(launcherFontFamily(LauncherSettings.FONT_DEFAULT)).isNotEqualTo(FontFamily.Default)
         assertThat(launcherFontFamily(LauncherSettings.FONT_SERIF)).isEqualTo(FontFamily.Serif)
         assertThat(launcherFontFamily(LauncherSettings.FONT_MONOSPACE)).isEqualTo(FontFamily.Monospace)
         assertThat(launcherFontFamily(LauncherSettings.FONT_CURSIVE)).isEqualTo(FontFamily.Cursive)

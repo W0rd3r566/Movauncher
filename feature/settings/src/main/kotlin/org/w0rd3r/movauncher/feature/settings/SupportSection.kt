@@ -20,34 +20,11 @@ import org.w0rd3r.movauncher.ui.expressive.ExpressiveCard
 import org.w0rd3r.movauncher.ui.expressive.ExpressiveSectionTitle
 import org.w0rd3r.movauncher.ui.expressive.LocalExpressivePalette
 
-/** Where the support buttons lead: the two pages the README links, and the owner's personal PayPal.me. */
-internal const val SPONSOR_URL = "https://github.com/sponsors/jrs8205"
-internal const val COFFEE_URL = "https://buymeacoffee.com/jrs8205"
-internal const val PAYPAL_URL = "https://paypal.me/JarsiS"
+internal const val SOURCE_URL = "https://github.com/W0rd3r566/Movauncher"
+internal const val HISTORY_URL = "$SOURCE_URL/commits/codex/movauncher-studio/"
+internal const val REPORT_URL = "$SOURCE_URL/issues/new"
+internal fun openSupportLink(context: Context, url: String) = openLink(context, url)
 
-/** The PayPal app, which takes the PayPal page directly when it is installed ([openSupportLink]). */
-private const val PAYPAL_PACKAGE = "com.paypal.android.p2pmobile"
-
-/**
- * Opens a support page. The PayPal page goes straight to the PayPal app when it is installed: as a plain
- * link it only offers a choice between the app and the browser where Android has not verified the app for
- * paypal.me (seen on a Pixel 8a). Without the app, or if it refuses, the plain link takes over ([openLink]).
- */
-internal fun openSupportLink(context: Context, url: String) {
-    if (url == PAYPAL_URL) {
-        val direct = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            .setPackage(PAYPAL_PACKAGE)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (runCatching { context.startActivity(direct) }.isSuccess) return
-    }
-    openLink(context, url)
-}
-
-/**
- * The support section at the very bottom of Settings (owner decision 2026-10-31): a title, one sentence
- * and three plain buttons that hand [onOpen] a page to open in the browser. Deliberately quiet: no
- * reminders anywhere else, no in-app payment, no third-party logos (text buttons only).
- */
 @Composable
 internal fun SupportSection(onOpen: (String) -> Unit) {
     val p = LocalExpressivePalette.current
@@ -69,17 +46,17 @@ internal fun SupportSection(onOpen: (String) -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     OutlinedButton(
-                        onClick = { onOpen(SPONSOR_URL) },
+                        onClick = { onOpen(SOURCE_URL) },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = p.text),
                     ) { Text(stringResource(R.string.settings_support_github)) }
                     OutlinedButton(
-                        onClick = { onOpen(COFFEE_URL) },
+                        onClick = { onOpen(HISTORY_URL) },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = p.text),
-                    ) { Text(stringResource(R.string.settings_support_coffee)) }
+                    ) { Text(stringResource(R.string.settings_support_history)) }
                     OutlinedButton(
-                        onClick = { onOpen(PAYPAL_URL) },
+                        onClick = { onOpen(REPORT_URL) },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = p.text),
-                    ) { Text(stringResource(R.string.settings_support_paypal)) }
+                    ) { Text(stringResource(R.string.settings_support_report)) }
                 }
             }
         }

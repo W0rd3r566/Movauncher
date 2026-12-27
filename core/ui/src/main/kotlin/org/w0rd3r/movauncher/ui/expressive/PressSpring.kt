@@ -41,10 +41,11 @@ fun systemAnimationsOn(): Boolean {
  */
 @Composable
 fun rememberPressScale(interactionSource: InteractionSource, animate: Boolean = systemAnimationsOn()): State<Float> {
+    val mode = org.w0rd3r.movauncher.ui.LocalMovaStyle.current.motion
     val pressed by interactionSource.collectIsPressedAsState()
     return animateFloatAsState(
-        targetValue = if (pressed && animate) PRESSED_SCALE else 1f,
-        animationSpec = PressSpec,
+        targetValue = if (pressed && animate && mode != 0) PRESSED_SCALE else 1f,
+        animationSpec = when (mode) { 2 -> spring(.5f, 450f); 3 -> spring(.9f, 1350f); else -> PressSpec },
         label = "press",
     )
 }

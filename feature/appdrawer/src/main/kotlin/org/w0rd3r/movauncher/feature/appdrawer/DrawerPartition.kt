@@ -86,6 +86,13 @@ internal sealed interface DrawerEntry {
  * way, so the merge never reorders what the app list sorted.
  */
 internal fun drawerEntries(folders: List<DrawerFolderUi>, apps: List<AppItem>, mixed: Boolean): List<DrawerEntry> {
+    // Resolve a transient singleton as its app without deleting a user's folder definition.
+    val singles = folders.mapNotNull { it.apps.distinctBy { a -> a.key }.singleOrNull() }
+    if (singles.isNotEmpty()) {
+        val remaining = folders.filterNot { it.apps.distinctBy { a -> a.key }.size == 1 }
+        val visible = (apps + singles).distinctBy { it.key }.sortedBy { it.label.lowercase() }
+        return drawerEntries(remaining, visible, mixed)
+    }
     if (!mixed) return folders.map { DrawerEntry.Folder(it) } + apps.map { DrawerEntry.App(it) }
     val sortedFolders = folders.sortedBy { it.name.lowercase() }
     val out = ArrayList<DrawerEntry>(folders.size + apps.size)

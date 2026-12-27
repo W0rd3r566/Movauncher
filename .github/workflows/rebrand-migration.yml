@@ -1,5 +1,7 @@
 name: Rebrand migration (temporary)
 on:
+  push:
+    branches: [tmp-rebrand-migration]
   workflow_dispatch:
 permissions:
   contents: write
